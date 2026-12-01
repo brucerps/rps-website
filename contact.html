@@ -1,14 +1,18 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- Google tag (GA4) -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PG5DZQMM"></script>
+<!-- Google Tag Manager with Consent Mode v2: analytics and ad cookies stay off until the visitor accepts them (js/consent.js) -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  (function(){var c=null;try{c=JSON.parse(localStorage.getItem('rps_consent'));if(c&&Date.now()-c.at>31536e6)c=null}catch(e){}
+    var a=c&&c.analytics?'granted':'denied',m=c&&c.marketing?'granted':'denied';
+    gtag('consent','default',{analytics_storage:a,ad_storage:m,ad_user_data:m,ad_personalization:m,functionality_storage:'granted',security_storage:'granted',wait_for_update:500});})();
+  dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
 </script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PG5DZQMM"></script>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Contact — Rock Papers Scissors</title>
 <meta name="description" content="Start a mission with Rock Papers Scissors. Tell us what you are building and we will reply within one working day.">
@@ -48,11 +52,6 @@
 <meta name="application-name" content="RPS">
 <meta name="format-detection" content="telephone=no">
 <meta name="color-scheme" content="dark">
-<script>
-  /* Contact form: paste a Formspree / Getform / Basin endpoint URL below to receive briefs straight in your inbox.
-     Left empty, the form opens the visitor's email app with the brief filled in and addressed to you. */
-  window.RPS_CONFIG = { formEndpoint: 'https://script.google.com/macros/s/AKfycbzCjgLQzc7Hhv59qc38Kb0j7b5zvM3P2cmn3mYoFFo6djxl6WwZJW3MWysr04HudVoagg/exec', email: 'info@rockpapersscissors.in' };
-</script>
 </head>
 <body data-page="contact" data-hud1="MISSION CONTROL" data-hud2="AWAITING YOUR BRIEF">
 <canvas id="space" aria-hidden="true"></canvas>
@@ -113,6 +112,7 @@
       <div class="brief-foot">
           <button class="btn btn-primary btn-lg" type="submit"><span>Launch mission</span><b class="arr" aria-hidden="true">→</b></button>
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          <label class="consent"><input type="checkbox" name="consent" required> <span>I agree that Rock Papers Scissors may contact me about this brief by phone, WhatsApp or email. <a href="privacy.html">Privacy policy</a></span></label>
           <p class="form-privacy">We use your details only to reply to your brief. We never sell or share them.</p>
         </div>
       </form>
@@ -161,8 +161,9 @@
     <div class="f-col"><span class="k">Reach</span><span>info@rockpapersscissors.in</span><span>+91 63620 12456</span><a href="https://share.google/56vHDwhgMeWQCSGik" target="_blank" rel="noopener">Find us on Google ↗</a></div>
     <div class="f-col"><span class="k">Explore</span><a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="insights.html">Insights</a><a href="free-checklist.html">Free checklist</a></div>
   </div>
-  <div class="f-bot"><span>© 2026 Rock Papers Scissors</span><a class="linkish" href="#top">Back to top ↑</a></div>
+  <div class="f-bot"><span>© 2026 Rock Papers Scissors</span><span class="f-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="#" data-cookie-settings>Cookie settings</a></span><a class="linkish" href="#top">Back to top ↑</a></div>
 </footer>
+<script src="js/consent.js" defer></script>
 <script src="js/space.js"></script>
 <script src="js/ui.js"></script>
 </body>

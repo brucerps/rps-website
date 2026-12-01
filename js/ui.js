@@ -195,7 +195,9 @@
     // --- contact: brief form
     const form = document.getElementById('briefForm');
     if (form) {
-      const cfg = window.RPS_CONFIG || { formEndpoint: '', email: 'info@rockpapersscissors.in' };
+      // briefs go to the RPS portal's backend: saved, emailed to info@, shown to the sales team and copied to Google Sheets
+      const cfg = Object.assign({ formEndpoint: 'https://rcnvbrpoheefipuaxlmx.supabase.co/functions/v1/website-enquiry', email: 'info@rockpapersscissors.in' }, window.RPS_CONFIG || {});
+      const openedAt = Date.now();
       const status = document.getElementById('formStatus');
       const sent = document.getElementById('sent');
       const submitBtn = form.querySelector('button[type="submit"]');
@@ -220,6 +222,12 @@
           status.textContent = 'Please add your name, an email or phone number, and what you’re launching.';
           missing[0].focus(); return;
         }
+        const consent = form.elements.consent;
+        if (consent && !consent.checked) {
+          status.className = 'form-status err';
+          status.textContent = 'Please tick the box so we may contact you about your brief.';
+          consent.focus(); return;
+        }
         if (val('website')) { showSent('Your brief is with mission control. We’ll get back to you within one working day.'); return; }   // a hidden field people never see: only automated spam fills it in
         const data = { name, company: val('company'), email, phone, message: msg, needs: checked('need').join(', '), budget: checked('budget').join(''), timeline: val('timeline') };
         // the bridge: with an address in formEndpoint the brief is sent straight to it (a Google Sheet web app, or a form service).
@@ -228,10 +236,18 @@
         if (cfg.formEndpoint) {
           status.className = 'form-status'; status.textContent = 'Launching…'; submitBtn.disabled = true;
           try {
-            const sheet = /script\.google\.com/.test(cfg.formEndpoint);
-            const r = await fetch(cfg.formEndpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: new URLSearchParams(Object.assign({}, data, { page: location.href })) });
+            const r = await fetch(cfg.formEndpoint, {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                name: data.name, company: data.company, email: data.email, phone: data.phone,
+                service: data.needs, budget: data.budget,
+                message: data.message + (data.timeline ? '\n\nTimeline: ' + data.timeline : ''),
+                page: location.pathname, consent: true, website: val('website'), t: Date.now() - openedAt,
+              }),
+            });
             const j = await r.json().catch(() => null);
-            if (!r.ok || (j && j.ok === false) || (sheet && !(j && j.ok))) throw new Error('not saved');   // the sheet must confirm that it saved the row
+            if (r.status === 400 && j && j.error) { status.className = 'form-status err'; status.textContent = j.error; return; }
+            if (!r.ok || !(j && j.ok)) throw new Error('not saved');   // the backend must confirm that it saved the brief
             if (window.gtag) gtag('event', 'generate_lead', { form: 'contact' });
             showSent('Your brief is with mission control. We’ll get back to you within one working day.');
             return;
