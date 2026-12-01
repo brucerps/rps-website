@@ -243,10 +243,15 @@
                 service: data.needs, budget: data.budget,
                 message: data.message + (data.timeline ? '\n\nTimeline: ' + data.timeline : ''),
                 page: location.pathname, consent: true, website: val('website'), t: Date.now() - openedAt,
+                cf: (form.elements['cf-turnstile-response'] || {}).value || '',   // Cloudflare Turnstile token, when switched on
               }),
             });
             const j = await r.json().catch(() => null);
-            if (r.status === 400 && j && j.error) { status.className = 'form-status err'; status.textContent = j.error; return; }
+            if ((r.status === 400 || r.status === 429) && j && j.error) {
+              status.className = 'form-status err'; status.textContent = j.error;
+              if (window.turnstile) try { window.turnstile.reset(); } catch (e) {}
+              return;
+            }
             if (!r.ok || !(j && j.ok)) throw new Error('not saved');   // the backend must confirm that it saved the brief
             if (window.gtag) gtag('event', 'generate_lead', { form: 'contact' });
             showSent('Your brief is with mission control. We’ll get back to you within one working day.');

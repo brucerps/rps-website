@@ -113,6 +113,14 @@
       <div class="brief-foot">
           <button class="btn btn-primary btn-lg" type="submit"><span>Launch mission</span><b class="arr" aria-hidden="true">→</b></button>
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          <!-- Bot check (Cloudflare Turnstile). Off until a site key is pasted below; the backend checks it once its secret is set. -->
+          <div id="ts" class="cf-turnstile" data-theme="dark" data-size="flexible" style="margin:0 0 12px"></div>
+          <script>
+            window.RPS_TURNSTILE_SITEKEY = '';   // paste the Turnstile site key here (it is public, not a secret)
+            (function () { var k = window.RPS_TURNSTILE_SITEKEY, el = document.getElementById('ts'); if (!k) { el.remove(); return; }
+              el.setAttribute('data-sitekey', k); var s = document.createElement('script');
+              s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js'; s.async = true; s.defer = true; document.head.appendChild(s); })();
+          </script>
           <label class="consent"><input type="checkbox" name="consent" required> <span>I agree that Rock Papers Scissors may contact me about this brief by phone, WhatsApp or email. <a href="privacy.html">Privacy policy</a></span></label>
           <p class="form-privacy">We use your details only to reply to your brief. We never sell or share them.</p>
         </div>
