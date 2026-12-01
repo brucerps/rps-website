@@ -303,7 +303,7 @@
     }
     function tick() {
       sections.forEach((h) => {
-        if (h.mode !== 'pin') { swipeTick(h); return; }
+        if (h.mode !== 'pin') return; // phone / native strips update from their own sideways scroll
         const r = h.sec.getBoundingClientRect();
         const p = h.dist ? Math.max(0, Math.min(1, -r.top / h.dist)) : 0;
         h.track.style.transform = `translate3d(${(-p * h.dist).toFixed(1)}px,0,0)`;
@@ -330,7 +330,7 @@
 
     if (sections.length) {
       sections.forEach((h) => h.track.addEventListener('scroll', () => { if (h.mode !== 'pin') swipeTick(h); requestAnimationFrame(cutTick); }, { passive: true }));
-      window.addEventListener('scroll', () => { tick(); requestAnimationFrame(cutTick); }, onP);
+      window.addEventListener('scroll', () => { tick(); if (sections.some((h) => h.mode === 'pin')) requestAnimationFrame(cutTick); }, onP);
       window.addEventListener('resize', () => { size(); cutTick(); }, on);
       if (phoneMQ.addEventListener) phoneMQ.addEventListener('change', () => size(true), on);
       window.addEventListener('load', () => { size(true); cutTick(); }, on);
@@ -352,7 +352,7 @@
       satRings.forEach((R, ri) => { for (let i = 0; i < R.n; i++) { const el = document.createElement('div'); el.className = 'sat'; el.setAttribute('aria-hidden', 'true'); el.innerHTML = SAT; stage.appendChild(el); sats.push({ el, R, ph: i / R.n + ri * 0.21, spin: (i % 2 ? -1 : 1) * (8 + ri * 5) }); } });
       const groups = [items.filter((el) => el.dataset.ring === '0'), items.filter((el) => el.dataset.ring === '1')];
       let W = 0, H = 0, sizes = [];
-      const measure = () => { W = stage.clientWidth; H = stage.clientHeight; sizes = items.map((el) => [el.offsetWidth, el.offsetHeight]); };
+      const measure = () => { W = stage.clientWidth; H = stage.clientHeight; sizes = items.map((el) => [el.offsetWidth, el.offsetHeight]); sats.forEach((s) => { s.w = 0; }); };
       measure(); window.addEventListener('resize', measure, on);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (live.on) measure(); });
       let visible = true;
@@ -388,7 +388,7 @@
             const ex = Math.cos(th) * R.rx * W, ey = Math.sin(th) * R.ry * H;
             const x = W / 2 + ex * ca - ey * sa, y = H / 2 + ex * sa + ey * ca;
             const depth = Math.sin(th); const sc = 0.62 + 0.38 * (depth + 1) / 2;
-            const w = s.el.offsetWidth || 32;
+            const w = s.w || (s.w = s.el.offsetWidth) || 32; // measured once, not every frame
             s.el.style.transform = `translate3d(${(x - w / 2).toFixed(1)}px,${(y - w / 4).toFixed(1)}px,0) rotate(${(tt * s.spin).toFixed(1)}deg) scale(${sc.toFixed(3)})`;
             s.el.style.zIndex = depth > 0 ? 3 : 1;
             s.el.style.opacity = (0.35 + 0.65 * (depth + 1) / 2).toFixed(2);

@@ -954,3 +954,21 @@ section.block.case { gap: clamp(28px, 4vw, 44px); }
 .ins-card p { margin: 0; color: var(--soft); font-size: 15px; line-height: 1.55; }
 .ins-card .more { margin-top: auto; font-weight: 600; } .ins-card .more b { color: var(--fire); }
 .lede-plain { display: block; color: var(--white); font-weight: 600; margin-bottom: 8px; }
+
+/* ---------- Phones & touch screens: smooth scrolling
+   Frosted-glass blur (backdrop-filter) has to re-blur the moving space scene behind it on every frame, which makes
+   phones stutter while scrolling. On touch screens and narrow windows the panels use slightly more solid fills instead;
+   desktop keeps the glass. */
+@media (max-width: 760px), (pointer: coarse) {
+  *, *::before, *::after, dialog.case::backdrop { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  header.bar.scrolled { background: rgba(5, 6, 10, 0.92); }
+  header.bar nav, .menu-btn, .btn-ghost, .chip, .btn-call, .filters button, .jump a { background-color: rgba(13, 15, 22, 0.82); }
+  .band { background: rgba(5, 6, 10, 0.85); }
+  .menu { background: rgba(5, 6, 10, 0.98); }
+  .move, .cap, .model, .chapter, .studio, .glassy, .svc, .mission-hit, .brief, .sent, .side .panel { background-color: #0d0f16; }
+  .readout, .ob, .case-result, .ins-cta, .ins-card { background: rgba(13, 15, 22, 0.88); }
+  footer { background: rgba(5, 6, 10, 0.95); }
+  dialog.case::backdrop { background: rgba(5, 6, 10, 0.88); }
+  /* the stylesheet's smooth anchor scrolling fights momentum scrolling on some Android browsers */
+  html { scroll-behavior: auto; }
+}

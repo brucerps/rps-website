@@ -52,6 +52,16 @@
   window.addEventListener('orientationchange', () => setTimeout(resize, 250));
 
   // ---------- helpers
+  // a radial glow pre-rendered once into a small canvas (used on phones instead of a full-screen gradient each frame)
+  const glowSprite = (stops) => {
+    const S = 256, c = document.createElement('canvas'); c.width = c.height = S;
+    const x = c.getContext('2d'), g = x.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+    stops.forEach(([o, col]) => g.addColorStop(o, col)); x.fillStyle = g; x.fillRect(0, 0, S, S); return c;
+  };
+  const GLOW1 = PHONE ? glowSprite([[0, 'rgba(78,102,170,0.14)'], [0.45, 'rgba(60,80,140,0.06)'], [1, 'rgba(60,80,140,0)']]) : null;
+  const GLOW2 = PHONE ? glowSprite([[0, 'rgba(150,120,200,0.07)'], [1, 'rgba(150,120,200,0)']]) : null;
+  const GLOW3 = PHONE ? glowSprite([[0, 'rgba(225,6,0,0.18)'], [0.45, 'rgba(225,6,0,0.05)'], [1, 'rgba(225,6,0,0)']]) : null;
+  const glowAt = (img, x, y, r) => { if (x + r < 0 || x - r > W || y + r < 0 || y - r > H) return; ctx.drawImage(img, x - r, y - r, r * 2, r * 2); };
   const cl = (x) => Math.max(0, Math.min(1, x));
   const pr = (t, a, b) => cl((t - a) / (b - a));
   const lerp = (a, b, p) => a + (b - a) * p;
@@ -62,7 +72,7 @@
 
   // ---------- stars
   const R0 = rng(11);
-  const STARS = Array.from({ length: PHONE ? 480 : 950 }, () => ({ x: (R0() * 2 - 1) * 1.3, y: (R0() * 2 - 1) * 1.3, z: R0(), b: 0.35 + R0() * 0.65, red: R0() < 0.06 }));
+  const STARS = Array.from({ length: PHONE ? 300 : 950 }, () => ({ x: (R0() * 2 - 1) * 1.3, y: (R0() * 2 - 1) * 1.3, z: R0(), b: 0.35 + R0() * 0.65, red: R0() < 0.06 }));
   const warpDist = (t) => 0.018 * t + 2.4 * eOC(pr(t, 0, 2.6)) + (VIDEO ? 2.2 * Math.pow(pr(t, 17.2, 19.2), 2.2) : 0);
   const warpSpeed = (t) => (warpDist(t + 0.02) - warpDist(t)) / 0.02;
   // live mode: integrate star travel frame by frame so the intro warp and the launch warp can start any time
@@ -258,7 +268,7 @@
   const headerBar = document.querySelector('header.bar');
   const outro = document.getElementById('outro');
   // everything that belongs to the page content is looked up again each time the content is swapped
-  let clock, reveals, mainEl, footEl, introEls, ctaSec;
+  let clock, reveals, mainEl, footEl, introEls, ctaSec, ctaTop = null, ctaAge = 0;
   const revTop = [];
   function bindPage() {
     PAGE = pageAttr('page') || 'home'; SHORT = !VIDEO && PAGE !== 'home';
@@ -266,7 +276,7 @@
     reveals = Array.from(document.querySelectorAll('.reveal'));
     mainEl = document.querySelector('main'); footEl = document.querySelector('footer');
     introEls = ['eyebrow', 'hl1', 'hl2', 'lede', 'ctas', 'heroFoot'].map((id) => document.getElementById(id));
-    ctaSec = document.querySelector('[data-cta-rock]');
+    ctaSec = document.querySelector('[data-cta-rock]'); ctaTop = null;
     if (pageAttr('hud1')) hud.l1.textContent = pageAttr('hud1');
     if (pageAttr('hud2')) hud.l2.textContent = pageAttr('hud2');
   }
@@ -376,6 +386,13 @@
     const nS = scroll + gl; // scroll as the glows, the stone and the paper see it
     ctx.fillStyle = '#050505'; ctx.fillRect(0, 0, W, H);
     // faint fire nebula
+    if (PHONE) {
+      // phones: the same three glows, drawn from small pre-rendered sprites (full-screen gradients every frame are too slow)
+      const M = Math.max(W, H);
+      glowAt(GLOW1, W * 0.85, H * 0.9 - nS * 0.1, M * 0.7);
+      glowAt(GLOW2, W * 0.08, H * 0.05 - nS * 0.05, M * 0.55);
+      glowAt(GLOW3, W * 0.95, H * 0.98 - nS * 0.1, M * 0.7);
+    } else {
     const g = ctx.createRadialGradient(W * 0.85, H * 0.9 - nS * 0.1, 0, W * 0.85, H * 0.9 - nS * 0.1, Math.max(W, H) * 0.7);
     g.addColorStop(0, 'rgba(78,102,170,0.14)'); g.addColorStop(0.45, 'rgba(60,80,140,0.06)'); g.addColorStop(1, 'rgba(60,80,140,0)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -385,6 +402,7 @@
     const g3 = ctx.createRadialGradient(W * 0.95, H * 0.98 - nS * 0.1, 0, W * 0.95, H * 0.98 - nS * 0.1, Math.max(W, H) * 0.7);
     g3.addColorStop(0, 'rgba(225,6,0,0.18)'); g3.addColorStop(0.45, 'rgba(225,6,0,0.05)'); g3.addColorStop(1, 'rgba(225,6,0,0)');
     ctx.fillStyle = g3; ctx.fillRect(0, 0, W, H);
+    }
 
     // stars
     let dist, spd;
@@ -426,7 +444,7 @@
     const L = heroLayout(kS);
     const fly = eOC(pr(iT, 0.4, 2.8));
     // on a page swap the stone breathes a little (pulse) as it settles; after a far jump it fades in (popA) instead of flying
-    const hx = L.x + (1 - fly) * W * 0.12 + away * W * 0.4, hy = L.y - nS * 0.85 - away * H * 0.15, HR = L.R * lerp(0.06, 1, fly) * (1 + away * 1.2) * (1 + 0.05 * pulse) * lerp(0.78, 1, popA);
+    const hx = L.x + (1 - fly) * W * 0.12 + away * W * 0.4, hy = L.y - nS * (PHONE ? 0.35 : 0.85) - away * H * 0.15, HR = L.R * lerp(0.06, 1, fly) * (1 + away * 1.2) * (1 + 0.05 * pulse) * lerp(0.78, 1, popA);
     const hrot = rotM(0.4 + t * 0.07 + nS * 0.0012, t * 0.11 + nS * 0.0016, 0.2 + t * 0.03);
     const hudIn = eOC(pr(eT, 3.2, 4.3));
     const hudA = hudIn * cl(1 - nS / (H * 0.45)) * (1 - uiHide) * (1 - xP) * popA;
@@ -434,7 +452,7 @@
     const orb = { x: hx, y: hy, rx: HR * 1.55, ry: HR * 0.42, ang: -16 * Math.PI / 180, th: t * 0.9, a: hudA };
     if (fly > 0.001) {
       if (hudA > 0.01) drawOrbit(orb, false);
-      drawRock(HERO, hx, hy, HR, hrot, popA, 1);
+      drawRock(HERO, hx, hy, HR, hrot, popA * (PHONE ? cl(1.15 - nS / (H * 0.9)) : 1), 1);
       if (hudA > 0.01) drawOrbit(orb, true);
     }
 
@@ -453,10 +471,16 @@
     }
 
     // CTA asteroid
-    const cr = ctaSec ? ctaSec.getBoundingClientRect() : null;
+    let cr = null;
+    if (ctaSec) {
+      if (PHONE) { if (ctaTop === null || ++ctaAge > 90) { ctaTop = ctaSec.getBoundingClientRect().top + window.scrollY; ctaAge = 0; } cr = { top: ctaTop - scroll }; }
+      else cr = ctaSec.getBoundingClientRect();
+    }
     if (cr && cr.top < H * 1.2) {
       const p = cl(1 - cr.top / H);
-      drawRock(CTAR, W * (W >= 900 ? 0.85 : 0.76) + away * W * 0.45, cr.top + H * 0.56 - away * H * 0.2, Math.min(W, H) * lerp(0.1, 0.24, p) * (1 + away * 1.4), rotM(t * 0.08, t * 0.12 + scroll * 0.001, 0.4), 1, 1);
+      // phones: the rock eases toward its spot at a third of the scroll speed, so a lagging scroll reading can't shake it
+      const ry = PHONE ? H * 0.56 + cr.top * 0.35 : cr.top + H * 0.56;
+      drawRock(CTAR, W * (W >= 900 ? 0.85 : 0.76) + away * W * 0.45, ry - away * H * 0.2, Math.min(W, H) * lerp(0.1, 0.24, p) * (1 + away * 1.4), rotM(t * 0.08, t * 0.12 + scroll * 0.001, 0.4), 1, 1);
     }
 
     // scissors fly-by with a fire-red cut
