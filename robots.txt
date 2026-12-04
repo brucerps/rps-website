@@ -1,4 +1,10 @@
+# Rock Papers Scissors — rockpapersscissors.in
 User-agent: *
 Allow: /
+Disallow: /tools/
+Disallow: /ornessa/
+
+# AI search and answer engines (GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Google-Extended) are welcome under the rules above.
+# A summary for them is at https://rockpapersscissors.in/llms.txt
 
 Sitemap: https://rockpapersscissors.in/sitemap.xml

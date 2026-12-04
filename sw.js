@@ -1,10 +1,10 @@
 /* Rock Papers Scissors: offline support for the installed app (Android and iPhone).
    Pages load fresh from the network when online and fall back to the saved copy offline.
    Change VERSION whenever you upload a new version of the site so phones pick it up. */
-const VERSION = 'rps-v30';
+const VERSION = 'rps-v31';
 const CORE = [
   './', './index.html', './services.html', './work.html', './about.html', './contact.html',
-  './css/style.css', './js/space.js', './js/ui.js', './favicon.svg', './manifest.webmanifest',
+  './css/style.css', './js/space.js', './js/ui.js', './js/dock.js','./favicon.svg', './manifest.webmanifest',
   './assets/char-statue.svg', './assets/char-astronaut.svg', './assets/char-cavemen.svg', './assets/char-spacewalk-a.svg', './assets/char-spacewalk-b.svg',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'
 ];
