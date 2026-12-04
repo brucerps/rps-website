@@ -1118,3 +1118,50 @@ svg.god .coin-dots { fill: none; stroke: var(--gold); stroke-opacity: .55; strok
 .qa-nearby { max-width: 920px; margin-inline: auto; padding-block: 8px 24px; }
 
 #services .hs-count { display: none; }
+
+/* =====================================================================================================
+   Gods in space (Dec 2026, v2): picture cards and god mode on the service pages. Site palette only.
+   ===================================================================================================== */
+:root { --gold: #afc0de; --gold-dim: rgba(175, 192, 222, .16); }
+/* home: the whole card is the god */
+.svc.god-card { padding: 0; gap: 0; overflow: hidden; aspect-ratio: 3 / 4.2; justify-content: flex-end; background: #07080d; }
+.svc.god-card::before { display: none; }
+.svc.god-card .god-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.8,.2,1), filter .6s; }
+.svc.god-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,8,13,0) 45%, rgba(7,8,13,.75) 75%, rgba(7,8,13,.96)); pointer-events: none; }
+.svc.god-card .god-cap { position: relative; z-index: 1; padding: 0 24px 24px; display: flex; flex-direction: column; gap: 6px; }
+.svc.god-card h3 { text-align: left; margin: 0; font-size: clamp(22px, 1.9vw, 28px); }
+.god-name { font-family: var(--mono); font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--fire); }
+.svc.god-card:hover .god-img { transform: scale(1.05); }
+.svc.god-card:hover { border-color: rgba(225, 6, 0, .55); }
+/* services page: god picture in the card */
+.cap-glyph.god-thumb { padding: 0; overflow: hidden; width: 104px; height: 138px; border-radius: 16px; background: #07080d; }
+.cap-glyph.god-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cap-txt .god-name { display: block; margin-bottom: 4px; }
+/* service pages: god mode — the god fills the page, in space */
+main[data-god] .god-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+main[data-god] .god-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; animation: god-drift 24s ease-in-out infinite alternate; }
+main[data-god] .god-bg::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(7,8,13,.94) 0%, rgba(7,8,13,.72) 38%, rgba(7,8,13,.12) 68%, rgba(7,8,13,0) 100%), linear-gradient(180deg, rgba(7,8,13,0) 60%, rgba(7,8,13,.6)); }
+@keyframes god-drift { from { transform: scale(1.04) translate(0, 0); } to { transform: scale(1.1) translate(-1.2%, -1.5%); } }
+main[data-god] { isolation: isolate; }
+main[data-god] .svc-hero .case-head { display: block; }
+main[data-god] .svc-hero { min-height: 78vh; display: flex; align-items: center; }
+main[data-god] .svc-hero h1 { font-size: clamp(52px, 7.4vw, 120px); }
+main[data-god] .svc-page > *, main[data-god] .qa-faqs, main[data-god] .case-nav { position: relative; }
+main[data-god] .svc-lead, main[data-god] .svc-do, main[data-god] .qa-faqs { background: rgba(10, 11, 17, .72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--line-2); border-radius: var(--r); padding: clamp(20px, 3vw, 36px); }
+main[data-god] .qa-faqs { max-width: none; }
+main[data-god] .chip .dim { color: var(--fire); letter-spacing: .2em; text-transform: uppercase; }
+.svc-do-head { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M0 7.5h12V.5H4v4h4' fill='none' stroke='%23e10600' stroke-width='1'/%3E%3C/svg%3E"); }
+.svc-steps li::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 30' fill='none' stroke='%23e10600' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M2 6h30M4 6c-4 0-4 7 0 7s4-4 1-4M30 6c4 0 4 7 0 7s-4-4-1-4M9 10h16M11 13v16M17 13v16M23 13v16M8 29h18'/%3E%3C/svg%3E"); }
+.svc-steps li::after { background: linear-gradient(180deg, var(--fire), transparent); }
+@media (max-width: 760px) {
+  main[data-god] .god-bg img { object-position: 62% 20%; }
+  main[data-god] .god-bg::after { background: linear-gradient(180deg, rgba(7,8,13,.25) 0%, rgba(7,8,13,.7) 45%, rgba(7,8,13,.92) 70%); }
+  main[data-god] .svc-hero { min-height: 70vh; align-items: flex-end; }
+  .cap-glyph.god-thumb { width: 78px; height: 104px; }
+}
+@media (prefers-reduced-motion: reduce) { main[data-god] .god-bg img { animation: none; } }
+
+main[data-god] .svc-hero .copy { max-width: min(52vw, 820px); }
+main[data-god] .svc-hero h1 { font-size: clamp(48px, 6.2vw, 104px); hyphens: none; overflow-wrap: normal; word-break: keep-all; }
+@media (max-width: 900px) { main[data-god] .svc-hero .copy { max-width: none; } main[data-god] .svc-hero h1 { font-size: clamp(40px, 11vw, 72px); } }
