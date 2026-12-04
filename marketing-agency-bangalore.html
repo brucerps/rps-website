@@ -5,7 +5,7 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  (function(){var c=null;try{c=JSON.parse(sessionStorage.getItem('rps_consent'))}catch(e){}
+  (function(){var c=null;try{c=JSON.parse(localStorage.getItem('rps_consent'));if(!c||!c.at||Date.now()-c.at>15724800000)c=null}catch(e){}
     var a=c&&c.analytics?'granted':'denied',m=c&&c.marketing?'granted':'denied';
     gtag('consent','default',{analytics_storage:a,ad_storage:m,ad_user_data:m,ad_personalization:m,functionality_storage:'granted',security_storage:'granted',wait_for_update:500});})();
   dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
@@ -43,7 +43,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
 <link rel="stylesheet" href="css/style.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -94,6 +94,7 @@
       <p class="ins-by">No. 58/59, 1st Cross, B Cross, Bannerghatta Road, Doresanipalya, Bilekahalli, Bengaluru, Karnataka 560076 · +91 63620 12456</p>
     </header>
   <!--seo:brief--><section class="block qa-brief" aria-labelledby="qa-h"><h2 id="qa-h" class="qa-h">The short answer</h2><p class="qa-answer">Rock Papers Scissors is a marketing and branding agency in Bengaluru, on Bannerghatta Road in Bilekahalli (560076). We plan, shoot and run campaigns for D2C brands, startups, restaurants, real estate and local businesses across the city. Call +91 63620 12456; we are open every day from 8 am to 8 pm.</p><div class="qa-cta"><a class="btn btn-primary" href="contact.html"><span>Start a project</span><b class="arr" aria-hidden="true">→</b></a><a class="btn btn-ghost" href="tel:+916362012456"><span>Call +91 63620 12456</span></a></div><h3 class="qa-sub">5 key points</h3><ul class="qa-points"><li>Studio: No. 58/59, 1st Cross, B Cross, Bannerghatta Road, Bilekahalli, Bengaluru 560076.</li><li>Open every day, 8 am to 8 pm.</li><li>Branding, ad shoots, content, websites, social media and performance ads.</li><li>For D2C brands, startups, restaurants, real estate and local businesses.</li><li>One team from strategy to launch, with a reply within one working day.</li></ul></section><!--/seo:brief-->
+  
   
   
     <div class="ins-body"><h2>What we do in Bengaluru</h2><p>One team for strategy, creative and execution, so you are not managing five vendors:</p><ul><li><a href="service-brand-consultancy.html">Branding and brand consultancy</a>: naming, positioning, logo and brand identity</li><li><a href="service-social-media-marketing.html">Social media marketing</a> and <a href="service-content-creation.html">content creation</a>: Instagram, reels, posts and copy every month</li><li><a href="service-tv-commercials.html">Ad shoots, commercial shoots and ad films</a>: product shoots, brand films and TV commercials</li><li><a href="service-performance-marketing.html">Performance marketing</a>: Meta ads and Google ads that are tracked to leads and sales</li><li><a href="service-influencer-marketing.html">Influencer marketing</a>: local and regional creator campaigns</li><li><a href="service-website-design-development.html">Website design and development</a>, <a href="service-ui-ux-design.html">UI/UX</a> and <a href="service-2d-3d-animation.html">2D/3D animation</a></li></ul><h2>Who we work with in Bengaluru</h2><p>Bengaluru is India's startup capital and one of its busiest consumer markets, which means every brand is competing for the same scroll. We work with D2C and consumer brands launching or scaling, funded startups that need a brand and a growth engine, restaurants, cafes and pubs, real estate developers, clinics and retail stores. Projects range from a one-off product shoot to a full monthly marketing retainer.</p>

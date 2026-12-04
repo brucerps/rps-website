@@ -5,7 +5,7 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  (function(){var c=null;try{c=JSON.parse(sessionStorage.getItem('rps_consent'))}catch(e){}
+  (function(){var c=null;try{c=JSON.parse(localStorage.getItem('rps_consent'));if(!c||!c.at||Date.now()-c.at>15724800000)c=null}catch(e){}
     var a=c&&c.analytics?'granted':'denied',m=c&&c.marketing?'granted':'denied';
     gtag('consent','default',{analytics_storage:a,ad_storage:m,ad_user_data:m,ad_personalization:m,functionality_storage:'granted',security_storage:'granted',wait_for_update:500});})();
   dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
@@ -42,7 +42,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
 <link rel="stylesheet" href="css/style.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -99,6 +99,7 @@
   <!--seo:brief--><section class="block qa-brief" aria-labelledby="qa-h"><h2 id="qa-h" class="qa-h">The short answer</h2><p class="qa-answer">Rock Papers Scissors designs and builds websites that load fast, read clearly and are easy for your team to update, from the site map and wireframes to launch and ongoing support.</p><div class="qa-cta"><a class="btn btn-primary" href="contact.html"><span>Start a project</span><b class="arr" aria-hidden="true">→</b></a><a class="btn btn-ghost" href="tel:+916362012456"><span>Call +91 63620 12456</span></a></div><h3 class="qa-sub">5 key points</h3><ul class="qa-points"><li>You get a site map and wireframes, page designs, a built and tested website, and launch and support.</li><li>Six steps: plan, wireframes, design, build, test, launch and support.</li><li>Built for speed on phones, where most visitors arrive.</li><li>Set up for search: titles, structure, schema and a sitemap.</li><li>Easy for your team to update after launch.</li></ul></section><!--/seo:brief-->
   
   
+  
   <section class="block case svc-page" aria-label="Website design &amp; development: what we do">
     <div class="eyebrow case-title">Service <span>· Website design &amp; development</span></div>
     <div class="svc-lead">
@@ -120,6 +121,7 @@
     </div>
     <nav class="case-nav" aria-label="More services"><a href="service-2d-3d-animation.html"><span class="k">Previous</span><span class="v">← 2D &amp; 3D animation</span></a><a href="services.html"><span class="k">All</span><span class="v">11 services</span></a><a href="service-ui-ux-design.html"><span class="k">Next</span><span class="v">UI/UX design →</span></a></nav>
   </section>
+  
   
   
   <!--seo:faq--><section class="block qa-faqs" aria-labelledby="qa-faq-h"><h2 id="qa-faq-h" class="qa-h">Frequently asked questions</h2><details class="qa-faq"><summary><h3>What does a website project with RPS include?</h3></summary><p>Planning, wireframes, page design, the build, testing, launch and support after launch.</p></details><details class="qa-faq"><summary><h3>Will my website work well on phones?</h3></summary><p>Yes. Every site is designed and tested for phones first, since that is where most visitors come from.</p></details><details class="qa-faq"><summary><h3>Is SEO included in the website?</h3></summary><p>Yes. We set up page titles, descriptions, a clear heading structure, schema markup and a sitemap as part of the build.</p></details></section><!--/seo:faq-->

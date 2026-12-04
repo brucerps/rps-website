@@ -5,7 +5,7 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  (function(){var c=null;try{c=JSON.parse(sessionStorage.getItem('rps_consent'))}catch(e){}
+  (function(){var c=null;try{c=JSON.parse(localStorage.getItem('rps_consent'));if(!c||!c.at||Date.now()-c.at>15724800000)c=null}catch(e){}
     var a=c&&c.analytics?'granted':'denied',m=c&&c.marketing?'granted':'denied';
     gtag('consent','default',{analytics_storage:a,ad_storage:m,ad_user_data:m,ad_personalization:m,functionality_storage:'granted',security_storage:'granted',wait_for_update:500});})();
   dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
@@ -42,7 +42,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
 <link rel="stylesheet" href="css/style.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -99,6 +99,7 @@
   <!--seo:brief--><section class="block qa-brief" aria-labelledby="qa-h"><h2 id="qa-h" class="qa-h">The short answer</h2><p class="qa-answer">Rock Papers Scissors worked with Intercape, a coach travel brand from South Africa, on website, booking pages, mobile. We worked on the pages a traveller meets on the way to a ticket: routes, timetables and travel information.</p><div class="qa-cta"><a class="btn btn-primary" href="contact.html"><span>Start a project</span><b class="arr" aria-hidden="true">→</b></a><a class="btn btn-ghost" href="tel:+916362012456"><span>Call +91 63620 12456</span></a></div><h3 class="qa-sub">5 key points</h3><ul class="qa-points"><li>Brand: Intercape (Coach travel, South Africa).</li><li>Route and timetable pages.</li><li>Fewer steps from route to booking.</li><li>Travel information in plain words.</li><li>Tested on phones and slow connections.</li></ul></section><!--/seo:brief-->
   
   
+  
   <section class="block case" data-brand="intercape" data-media="post-1 post-2 reel reel-2" aria-label="Our work with Intercape">
     <div class="eyebrow case-title">Case study <span>· Intercape</span></div>
     <div class="case-about">
@@ -113,10 +114,11 @@
     <div class="case-group case-films" hidden><div class="eyebrow">Films</div><div class="case-film-row"></div></div>
     <div class="case-group case-site" hidden><div class="eyebrow">Website</div><div class="case-shot"></div></div>
     
-    <div class="case-result pending"><div class="eyebrow">Result</div><p>Case study in progress: the results and a word from the client are being added.</p></div><div class="case-cta"><p>Want work like this for your brand?</p><a class="btn btn-primary" href="contact.html"><span>Start a project</span><b class="arr" aria-hidden="true">→</b></a></div>
+    <div class="case-cta"><p>Want work like this for your brand?</p><a class="btn btn-primary" href="contact.html"><span>Start a project</span><b class="arr" aria-hidden="true">→</b></a></div>
     <p class="case-empty" hidden>Case study coming soon.</p>
     <nav class="case-nav" aria-label="More work"><a href="work-chowdeck.html"><span class="k">Previous</span><span class="v">← Chowdeck</span></a><a href="work.html"><span class="k">All</span><span class="v">17 brands</span></a><a href="work-undone.html"><span class="k">Next</span><span class="v">Undone →</span></a></nav>
   </section>
+  
   
   
   <!--seo:faq--><section class="block qa-faqs" aria-labelledby="qa-faq-h"><h2 id="qa-faq-h" class="qa-h">Frequently asked questions</h2><details class="qa-faq"><summary><h3>What did Rock Papers Scissors do for Intercape?</h3></summary><p>We worked on the pages a traveller meets on the way to a ticket: routes, timetables and travel information. We put the details people look for first, such as departure points, times and luggage rules, and shortened the steps between choosing a route and booking.</p></details><details class="qa-faq"><summary><h3>Which services were part of the Intercape project?</h3></summary><p>Website, Booking pages, Mobile.</p></details><details class="qa-faq"><summary><h3>Can Rock Papers Scissors do similar work for my brand in India?</h3></summary><p>Yes. We do website for brands across India from our Bengaluru and Vizag studios. Call +91 63620 12456 or send a brief and we reply within one working day.</p></details></section><!--/seo:faq-->

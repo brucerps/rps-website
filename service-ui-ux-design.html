@@ -5,7 +5,7 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  (function(){var c=null;try{c=JSON.parse(sessionStorage.getItem('rps_consent'))}catch(e){}
+  (function(){var c=null;try{c=JSON.parse(localStorage.getItem('rps_consent'));if(!c||!c.at||Date.now()-c.at>15724800000)c=null}catch(e){}
     var a=c&&c.analytics?'granted':'denied',m=c&&c.marketing?'granted':'denied';
     gtag('consent','default',{analytics_storage:a,ad_storage:m,ad_user_data:m,ad_personalization:m,functionality_storage:'granted',security_storage:'granted',wait_for_update:500});})();
   dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
@@ -42,7 +42,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
 <link rel="stylesheet" href="css/style.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -99,6 +99,7 @@
   <!--seo:brief--><section class="block qa-brief" aria-labelledby="qa-h"><h2 id="qa-h" class="qa-h">The short answer</h2><p class="qa-answer">UI/UX design at Rock Papers Scissors means researching how your users behave, planning the flows and designing screens that are clear on first use, for websites, apps and software.</p><div class="qa-cta"><a class="btn btn-primary" href="contact.html"><span>Start a project</span><b class="arr" aria-hidden="true">→</b></a><a class="btn btn-ghost" href="tel:+916362012456"><span>Call +91 63620 12456</span></a></div><h3 class="qa-sub">5 key points</h3><ul class="qa-points"><li>You get a research summary, user flows and wireframes, final screens and a design system.</li><li>Six steps: research, user flows, wireframes, interface design, prototype and test, handover.</li><li>Designed so people get what they came for without thinking about it.</li><li>Tested with a clickable prototype before development.</li><li>Handed over cleanly so developers build exactly what was designed.</li></ul></section><!--/seo:brief-->
   
   
+  
   <section class="block case svc-page" aria-label="UI/UX design: what we do">
     <div class="eyebrow case-title">Service <span>· UI/UX design</span></div>
     <div class="svc-lead">
@@ -120,6 +121,7 @@
     </div>
     <nav class="case-nav" aria-label="More services"><a href="service-website-design-development.html"><span class="k">Previous</span><span class="v">← Website design &amp; development</span></a><a href="services.html"><span class="k">All</span><span class="v">11 services</span></a><a href="service-mobile-app-development.html"><span class="k">Next</span><span class="v">Mobile app development →</span></a></nav>
   </section>
+  
   
   
   <!--seo:faq--><section class="block qa-faqs" aria-labelledby="qa-faq-h"><h2 id="qa-faq-h" class="qa-h">Frequently asked questions</h2><details class="qa-faq"><summary><h3>What is the difference between UI and UX design?</h3></summary><p>UX is how the product works: the flows and structure. UI is how it looks: the screens, type and components. We do both.</p></details><details class="qa-faq"><summary><h3>Do you test the designs?</h3></summary><p>Yes. We build a clickable prototype and test it before handing the designs over for development.</p></details><details class="qa-faq"><summary><h3>Can RPS also build the product?</h3></summary><p>Yes. Our website and mobile app teams can build what we design.</p></details></section><!--/seo:faq-->

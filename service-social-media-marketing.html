@@ -5,7 +5,7 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  (function(){var c=null;try{c=JSON.parse(sessionStorage.getItem('rps_consent'))}catch(e){}
+  (function(){var c=null;try{c=JSON.parse(localStorage.getItem('rps_consent'));if(!c||!c.at||Date.now()-c.at>15724800000)c=null}catch(e){}
     var a=c&&c.analytics?'granted':'denied',m=c&&c.marketing?'granted':'denied';
     gtag('consent','default',{analytics_storage:a,ad_storage:m,ad_user_data:m,ad_personalization:m,functionality_storage:'granted',security_storage:'granted',wait_for_update:500});})();
   dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
@@ -42,7 +42,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
 <link rel="stylesheet" href="css/style.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -99,6 +99,7 @@
   <!--seo:brief--><section class="block qa-brief" aria-labelledby="qa-h"><h2 id="qa-h" class="qa-h">The short answer</h2><p class="qa-answer">Social media marketing at Rock Papers Scissors means we run your pages as a whole: what to say, when to say it, how to reply and how to grow, on the platforms that matter to your customers.</p><div class="qa-cta"><a class="btn btn-primary" href="contact.html"><span>Start a project</span><b class="arr" aria-hidden="true">→</b></a><a class="btn btn-ghost" href="tel:+916362012456"><span>Call +91 63620 12456</span></a></div><h3 class="qa-sub">5 key points</h3><ul class="qa-points"><li>You get a platform strategy, a monthly calendar, community management and a monthly report.</li><li>Six steps: strategy, calendar, publishing, community, growth, reporting.</li><li>Instagram, Facebook, LinkedIn, YouTube and more, chosen for your customers.</li><li>Replies and community handled, not just posting.</li><li>A monthly report on what grew and what to change.</li></ul></section><!--/seo:brief-->
   
   
+  
   <section class="block case svc-page" aria-label="Social media marketing: what we do">
     <div class="eyebrow case-title">Service <span>· Social media marketing</span></div>
     <div class="svc-lead">
@@ -120,6 +121,7 @@
     </div>
     <nav class="case-nav" aria-label="More services"><a href="service-mobile-app-development.html"><span class="k">Previous</span><span class="v">← Mobile app development</span></a><a href="services.html"><span class="k">All</span><span class="v">11 services</span></a><a href="service-performance-marketing.html"><span class="k">Next</span><span class="v">Performance marketing →</span></a></nav>
   </section>
+  
   
   
   <!--seo:faq--><section class="block qa-faqs" aria-labelledby="qa-faq-h"><h2 id="qa-faq-h" class="qa-h">Frequently asked questions</h2><details class="qa-faq"><summary><h3>Which social media platforms do you manage?</h3></summary><p>We pick the platforms your customers use, usually Instagram, Facebook, LinkedIn and YouTube.</p></details><details class="qa-faq"><summary><h3>Do you reply to comments and messages?</h3></summary><p>Yes. Community management is part of the service.</p></details><details class="qa-faq"><summary><h3>How do you report results?</h3></summary><p>Every month you get a short report on reach, engagement, growth and what we will change next.</p></details></section><!--/seo:faq-->

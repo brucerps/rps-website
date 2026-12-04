@@ -5,7 +5,7 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  (function(){var c=null;try{c=JSON.parse(sessionStorage.getItem('rps_consent'))}catch(e){}
+  (function(){var c=null;try{c=JSON.parse(localStorage.getItem('rps_consent'));if(!c||!c.at||Date.now()-c.at>15724800000)c=null}catch(e){}
     var a=c&&c.analytics?'granted':'denied',m=c&&c.marketing?'granted':'denied';
     gtag('consent','default',{analytics_storage:a,ad_storage:m,ad_user_data:m,ad_personalization:m,functionality_storage:'granted',security_storage:'granted',wait_for_update:500});})();
   dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
@@ -41,7 +41,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
 <link rel="stylesheet" href="css/style.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -103,6 +103,7 @@
   <!--seo:brief--><section class="block qa-brief" aria-labelledby="qa-h"><h2 id="qa-h" class="qa-h">The short answer</h2><p class="qa-answer">Download our free 3-page audit checklist: the 30 checks we run on a brand's website, Google Business Profile, Instagram and ads before we start any work. You can tick them yourself in about 15 minutes.</p><div class="qa-cta"><a class="btn btn-primary" href="contact.html"><span>Start a project</span><b class="arr" aria-hidden="true">→</b></a><a class="btn btn-ghost" href="tel:+916362012456"><span>Call +91 63620 12456</span></a></div><h3 class="qa-sub">5 key points</h3><ul class="qa-points"><li>30 checks across your website, Google listing, Instagram and ads.</li><li>A 3-page PDF you can print or tick on screen.</li><li>Takes about 15 minutes to run yourself.</li><li>Shows what is costing you customers and what to fix first.</li><li>Free: enter your name and email to download.</li></ul></section><!--/seo:brief-->
   
   
+  
   <section class="block contact-block" id="get" aria-label="Get the checklist">
     <div class="contact-grid">
       <form class="brief reveal" id="lmForm" novalidate>
@@ -130,6 +131,7 @@
       </div>
     </div>
   </section>
+  
   
   <!--seo:faq--><section class="block qa-faqs" aria-labelledby="qa-faq-h"><h2 id="qa-faq-h" class="qa-h">Frequently asked questions</h2><details class="qa-faq"><summary><h3>What is in the RPS audit checklist?</h3></summary><p>Thirty checks we run before we touch any brand's marketing, covering the website, Google Business Profile, Instagram and paid ads.</p></details><details class="qa-faq"><summary><h3>Is the checklist really free?</h3></summary><p>Yes. Enter your name and email and the PDF opens straight away.</p></details><details class="qa-faq"><summary><h3>Can RPS run the audit for me?</h3></summary><p>Yes. Send us a brief or call +91 63620 12456 and we will run it with you.</p></details></section><!--/seo:faq-->
   </main>

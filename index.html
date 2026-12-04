@@ -5,7 +5,7 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  (function(){var c=null;try{c=JSON.parse(sessionStorage.getItem('rps_consent'))}catch(e){}
+  (function(){var c=null;try{c=JSON.parse(localStorage.getItem('rps_consent'));if(!c||!c.at||Date.now()-c.at>15724800000)c=null}catch(e){}
     var a=c&&c.analytics?'granted':'denied',m=c&&c.marketing?'granted':'denied';
     gtag('consent','default',{analytics_storage:a,ad_storage:m,ad_user_data:m,ad_personalization:m,functionality_storage:'granted',security_storage:'granted',wait_for_update:500});})();
   dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
@@ -41,7 +41,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
 <link rel="stylesheet" href="css/style.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -105,6 +105,7 @@
     </div>
   </section>
   <!--seo:brief--><section class="block qa-brief" aria-labelledby="qa-h"><h2 id="qa-h" class="qa-h">The short answer</h2><p class="qa-answer">Rock Papers Scissors (RPS) is a marketing and branding agency with studios in Bengaluru and Vizag. We plan, create and run marketing for D2C and consumer brands: brand strategy, content, ad shoots and TV commercials, websites and apps, social media and performance ads, all under one roof.</p><div class="qa-cta"><a class="btn btn-primary" href="contact.html"><span>Start a project</span><b class="arr" aria-hidden="true">→</b></a><a class="btn btn-ghost" href="tel:+916362012456"><span>Call +91 63620 12456</span></a></div><h3 class="qa-sub">5 key points</h3><ul class="qa-points"><li>11 services across strategy (carve), creative (draw) and execution (cut).</li><li>Studios in Bengaluru (Bannerghatta Road) and Vizag (Sagar Nagar), open every day 8 am to 8 pm.</li><li>Built for D2C and consumer brands, startups, restaurants, real estate and local businesses.</li><li>One team from idea to launch, so nothing gets lost between agencies.</li><li>Send a brief or call +91 63620 12456; we reply within one working day.</li></ul></section><!--/seo:brief-->
+  
   
   
 
@@ -408,6 +409,7 @@
     </ol>
   </section>
 
+  
   
   
   <!--seo:faq--><section class="block qa-faqs" aria-labelledby="qa-faq-h"><h2 id="qa-faq-h" class="qa-h">Frequently asked questions</h2><details class="qa-faq"><summary><h3>What does Rock Papers Scissors do?</h3></summary><p>Rock Papers Scissors is a full-service marketing agency. We handle brand consultancy, content creation, TV commercials and ad shoots, 2D and 3D animation, website design, UI/UX, mobile apps, social media marketing, performance marketing, influencer marketing and sales enablement.</p></details><details class="qa-faq"><summary><h3>Where is Rock Papers Scissors located?</h3></summary><p>We have two studios: Bannerghatta Road, Bilekahalli, Bengaluru 560076, and Sagar Nagar, Visakhapatnam 530048. Both are open every day from 8 am to 8 pm, and we work with brands across India.</p></details><details class="qa-faq"><summary><h3>What kind of brands do you work with?</h3></summary><p>Mostly D2C and consumer brands, plus startups, restaurants and pubs, real estate developers and local businesses that want to grow.</p></details><details class="qa-faq"><summary><h3>How do I start a project with RPS?</h3></summary><p>Fill in the two-minute brief on our contact page or call +91 63620 12456. We reply within one working day.</p></details></section><!--/seo:faq-->
