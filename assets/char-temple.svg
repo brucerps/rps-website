@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 380" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f3f"/><stop offset="1" stop-color="#11131c"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a4054"/><stop offset=".45" stop-color="#232838"/><stop offset="1" stop-color="#151823"/></linearGradient>
+    <radialGradient id="g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e10600" stop-opacity=".45"/><stop offset="1" stop-color="#e10600" stop-opacity="0"/></radialGradient>
+  </defs>
+  <!-- glow and orbit -->
+  <ellipse cx="210" cy="200" rx="200" ry="150" fill="url(#g)" opacity=".55"/>
+  <ellipse cx="210" cy="214" rx="205" ry="58" stroke="#e10600" stroke-opacity=".6" stroke-width="1.4" stroke-dasharray="3 7" transform="rotate(-10 210 214)"/>
+  <circle cx="396" cy="182" r="4.5" fill="#f2f1ec"/>
+  <!-- steps -->
+  <path d="M30 318h360v14H30zM18 332h384v14H18zM6 346h408v14H6z" fill="url(#m)" stroke="#f2f1ec" stroke-opacity=".75" stroke-width="1.6"/>
+  <!-- columns -->
+  <g stroke="#f2f1ec" stroke-opacity=".85" stroke-width="1.6">
+    <path d="M48 150h34l-3 168H51zM110 150h34l-3 168h-28zM172 150h34l-3 168h-28zM234 150h34l-3 168h-28zM296 150h34l-3 168h-28zM358 150h34l-3 168h-28z" fill="url(#c)"/>
+    <path d="M44 142h42v8H44zM106 142h42v8h-42zM168 142h42v8h-42zM230 142h42v8h-42zM292 142h42v8h-42zM354 142h42v8h-42z" fill="#2a2f3f"/>
+  </g>
+  <g stroke="#afc0de" stroke-opacity=".45" stroke-width="1">
+    <path d="M60 154v160M70 154v160M122 154v160M132 154v160M184 154v160M194 154v160M246 154v160M256 154v160M308 154v160M318 154v160M370 154v160M380 154v160"/>
+  </g>
+  <!-- entablature with triglyphs -->
+  <path d="M36 112h368v30H36z" fill="url(#m)" stroke="#f2f1ec" stroke-opacity=".85" stroke-width="1.6"/>
+  <path d="M60 118v18M66 118v18M122 118v18M128 118v18M184 118v18M190 118v18M246 118v18M252 118v18M308 118v18M314 118v18M370 118v18M376 118v18" stroke="#afc0de" stroke-opacity=".6" stroke-width="1.2"/>
+  <!-- Greek key band -->
+  <path d="M40 106h12v-8h-8v4h4M60 106h12v-8h-8v4h4M80 106h12v-8h-8v4h4M100 106h12v-8h-8v4h4M120 106h12v-8h-8v4h4M140 106h12v-8h-8v4h4M160 106h12v-8h-8v4h4M180 106h12v-8h-8v4h4M200 106h12v-8h-8v4h4M220 106h12v-8h-8v4h4M240 106h12v-8h-8v4h4M260 106h12v-8h-8v4h4M280 106h12v-8h-8v4h4M300 106h12v-8h-8v4h4M320 106h12v-8h-8v4h4M340 106h12v-8h-8v4h4M360 106h12v-8h-8v4h4M380 106h12v-8h-8v4h4" stroke="#e10600" stroke-width="1.3"/>
+  <!-- pediment -->
+  <path d="M28 96L220 26l192 70z" fill="url(#m)" stroke="#f2f1ec" stroke-opacity=".9" stroke-width="1.8"/>
+  <path d="M70 88L220 40l150 48" stroke="#afc0de" stroke-opacity=".55" stroke-width="1.2"/>
+  <circle cx="220" cy="70" r="11" fill="#e10600"/>
+  <circle cx="220" cy="70" r="18" stroke="#e10600" stroke-opacity=".55" stroke-width="1.2"/>
+  <!-- a broken column drum drifting off -->
+  <g transform="rotate(-24 380 52)">
+    <path d="M362 36h34l-2 30h-30z" fill="url(#c)" stroke="#f2f1ec" stroke-opacity=".75" stroke-width="1.4"/>
+    <path d="M372 40v22M382 40v22" stroke="#afc0de" stroke-opacity=".45"/>
+    <path d="M362 66l6 4 8-5 8 6 10-5" stroke="#e10600" stroke-width="1.3"/>
+  </g>
+  <!-- stars -->
+  <g fill="#f2f1ec"><circle cx="24" cy="30" r="1.6"/><circle cx="60" cy="58" r="1.1"/><circle cx="330" cy="20" r="1.3"/><circle cx="406" cy="118" r="1.1"/><circle cx="14" cy="210" r="1.2"/></g>
+</svg>
