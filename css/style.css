@@ -1197,7 +1197,7 @@ section.hero.hero-zeus { min-height: max(100svh, 980px); justify-content: flex-e
 @keyframes zh-charge { 0%, 70%, 100% { filter: none; } 80% { filter: brightness(1.45) saturate(1.25); } 84% { filter: brightness(1.1); } 88% { filter: brightness(1.5) saturate(1.3); } }
 @media (max-width: 760px) {
   section.hero.hero-zeus { min-height: max(100svh, 720px); padding-block: 0 120px; }
-  .zh-zeus { top: 100px; width: 88vw; }
+  .zh-zeus { top: 150px; width: 100vw; }
   .hero-zeus p.lede { white-space: normal; max-width: 22em; }
 }
 @media (prefers-reduced-motion: reduce) { .zh-zeus, .zh-hand, .zh-glow { animation: none; } }
