@@ -1175,3 +1175,36 @@ main[data-god] .svc-hero h1 { font-size: clamp(48px, 6.2vw, 104px); hyphens: non
 .qa-dock .qa-share:hover, .qa-dock .qa-wa:hover { transform: translateY(-2px); background: radial-gradient(120% 120% at 30% 20%, #ff5a4f 0%, #ff1a0d 38%, #a00d07 78%, #3a0503 100%); box-shadow: 0 10px 28px rgba(0, 0, 0, .55), 0 0 30px rgba(225, 6, 0, .55); border-color: rgba(255, 150, 130, .7); }
 .qa-dock .qa-share:focus-visible, .qa-dock .qa-wa:focus-visible { outline: 2px solid var(--ion); outline-offset: 3px; }
 @media (max-width: 760px) { .qa-dock .qa-share, .qa-dock .qa-wa { width: 50px; height: 50px; padding: 0; } }
+
+/* Home hero: Zeus throwing the golden thunderbolt (Dec 2026) */
+section.hero.hero-zeus { min-height: max(100svh, 1000px); justify-content: flex-end; align-items: center; text-align: center; padding-block: 0 140px; overflow: hidden; }
+.hero-zeus .copy { position: relative; z-index: 2; margin-inline: auto; align-items: center; max-width: 900px; gap: 24px; }
+.hero-zeus .ctas { justify-content: center; }
+.hero-zeus p.lede { max-width: 34em; }
+.hero-zeus .foot { z-index: 2; }
+.zh-stage { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(55% 45% at 50% 38%, rgba(120, 20, 30, .38), transparent 70%); }
+.zh-zeus { position: absolute; top: 150px; left: 50%; width: min(700px, 82vw); aspect-ratio: 1200 / 1435; transform: translateX(-50%); animation: zh-float 7s ease-in-out infinite; }
+.zh-zeus img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.zh-body, .zh-hand { position: absolute; inset: 0; }
+.zh-body { transform-origin: 60% 80%; animation: zh-lunge 6s ease-in-out infinite; }
+.zh-statue { animation: zh-lit 6s linear infinite; }
+.zh-hand { animation: zh-hand 6s linear infinite; }
+.zh-glow { animation: zh-pulse 1.8s ease-in-out infinite; }
+.zh-zeus img.zh-throw { inset: auto; left: .57%; top: 2.97%; width: 42.76%; height: auto; opacity: 0; transform-origin: 30% 65%; animation: zh-throw 6s cubic-bezier(.5, 0, .75, .2) infinite; }
+.zh-flash { position: absolute; inset: 0; opacity: 0; mix-blend-mode: screen; background: radial-gradient(55% 50% at 55% 8%, #fff1c8, transparent 70%); animation: zh-flash 6s linear infinite; }
+.zh-fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5, 6, 10, .45) 0%, rgba(5, 6, 10, 0) 18%, rgba(5, 6, 10, 0) 48%, rgba(5, 6, 10, .88) 74%, var(--void) 100%); }
+@keyframes zh-float { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -14px); } }
+@keyframes zh-pulse { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+@keyframes zh-hand { 0%, 40% { opacity: 1; filter: none; } 52% { opacity: 1; filter: brightness(1.6) saturate(1.3); } 55.5% { opacity: 1; } 56%, 80% { opacity: 0; } 86%, 100% { opacity: 1; filter: none; } }
+@keyframes zh-lunge { 0%, 48%, 74%, 100% { transform: none; } 54% { transform: translate(6px, 6px) rotate(.8deg); } 58% { transform: translate(-10px, -12px) rotate(-1.6deg); } 64% { transform: translate(3px, 2px) rotate(.4deg); } }
+@keyframes zh-throw { 0%, 55.5% { opacity: 0; transform: none; } 56% { opacity: 1; transform: none; } 60% { opacity: 1; transform: translate(30%, -40%) rotate(10deg) scale(1.15); } 66% { opacity: 1; transform: translate(95%, -135%) rotate(28deg) scale(1.5); } 68%, 100% { opacity: 0; transform: translate(110%, -160%) rotate(32deg) scale(1.6); } }
+@keyframes zh-flash { 0%, 55%, 100% { opacity: 0; } 57% { opacity: .25; } 62% { opacity: .08; } 67% { opacity: .4; } 70% { opacity: .1; } 74%, 84% { opacity: 0; } 86% { opacity: .18; } 90% { opacity: 0; } }
+@keyframes zh-lit { 0%, 55%, 100% { filter: brightness(1); } 57% { filter: brightness(1.35); } 67% { filter: brightness(1.5); } 74% { filter: brightness(1); } }
+@media (max-width: 760px) {
+  section.hero.hero-zeus { min-height: max(100svh, 760px); padding-block: 0 120px; }
+  .zh-zeus { top: 110px; width: 88vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zh-zeus, .zh-body, .zh-statue, .zh-hand, .zh-glow, .zh-flash { animation: none; }
+  .zh-zeus img.zh-throw { display: none; }
+}

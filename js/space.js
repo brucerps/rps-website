@@ -438,7 +438,7 @@
 
     // paper satellite
     const pin = eOC(pr(iT, 2.2, 3.6)) * (1 - uiHide * 0.6);
-    const GOD = !!document.querySelector('main[data-god]');   // service pages: the god takes the stage; no paper, hero stone or scissors
+    const GOD = !!document.querySelector('main[data-god], main[data-zeus]');   // service pages: the god takes the stage; no paper, hero stone or scissors
     if (!GOD) drawPaper(W * (W >= 900 ? lerp(0.47, 0.6, kS) : lerp(0.18, 0.55, kS)) + Math.sin(t * 0.3) * 22, H * 0.2 + Math.cos(t * 0.25) * 12 - nS * 0.35, W >= 900 ? 78 : 56, t * 0.12 - 0.3, Math.cos(t * 0.55) * 0.85 + (Math.cos(t * 0.55) >= 0 ? 0.15 : -0.15), 0.92 * pin * popA);
 
     // hero asteroid
