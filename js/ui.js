@@ -125,9 +125,12 @@
     const caseEl = document.querySelector('[data-brand]');
     if (caseEl) {
       const dir = 'assets/work/' + caseEl.dataset.brand + '/';
+      const pre = dir + caseEl.dataset.brand + '-';   // files are named <brand>-<name>, e.g. asket-post-1.jpg
+      const hl = document.getElementById('hl1');
+      const brandName = hl ? hl.textContent.replace(/\.\s*$/, '').trim() : caseEl.dataset.brand;
       const q = (s) => caseEl.querySelector(s);
       const picture = (name) => new Promise((res) => {           // first of name.jpg / name.png that exists
-        const tryExt = (exts) => { if (!exts.length) return res(null); const im = new Image(); im.onload = () => res(im); im.onerror = () => tryExt(exts.slice(1)); im.alt = ''; im.src = dir + name + '.' + exts[0]; };
+        const tryExt = (exts) => { if (!exts.length) return res(null); const im = new Image(); im.onload = () => res(im); im.onerror = () => tryExt(exts.slice(1)); im.alt = brandName + ' ' + name.replace(/-/g, ' ') + ' by Rock Papers Scissors'; im.src = pre + name + '.' + exts[0]; };
         tryExt(['jpg', 'png']);
       });
       // the text is written into the page itself (so search engines and readers without JavaScript see it); only fetch it when it is not
@@ -156,7 +159,7 @@
       // A page without that list looks for the files instead (a picture, or a video's still, that exists).
       const ALL = ['post-1', 'post-2', 'post-3', 'film', 'reel', 'reel-2', 'reel-3', 'reel-4'];
       const listed = (caseEl.dataset.media || '').split(/\s+/).filter((n) => ALL.indexOf(n) >= 0);
-      const found = listed.length ? Promise.resolve(listed.map((n) => ({ n: n, src: dir + n + '.jpg', small: dir + n + '-s.jpg' })))
+      const found = listed.length ? Promise.resolve(listed.map((n) => ({ n: n, src: pre + n + '.jpg', small: pre + n + '-s.jpg' })))
         : Promise.all(ALL.map((n) => picture(n).then((im) => im && { n: n, src: im.src, small: im.src }))).then((a) => a.filter(Boolean));
       const media = Promise.all([found, text]).then(([items]) => {      // waits for the text so the wall does not jump when the text arrives
         if (!live.on || !items.length) return false;
@@ -167,11 +170,11 @@
         wall.append(label, pGroup, fGroup);
         pics.forEach((m, i) => {      // the tile shows a small copy (post-1-s.jpg) when there is one; a click opens the full picture
           const a = document.createElement('a'); a.className = 'tile'; a.href = m.src; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'Post ' + (i + 1) + ', full size');
-          const im = new Image(); im.alt = ''; im.decoding = 'async'; im.onerror = () => { im.onerror = null; im.src = m.src; }; im.src = m.small;
+          const im = new Image(); im.alt = brandName + ' social media post ' + (i + 1) + ' by Rock Papers Scissors'; im.decoding = 'async'; im.onerror = () => { im.onerror = null; im.src = m.src; }; im.src = m.small;
           a.appendChild(im); q('.case-grid').appendChild(a); tiles.push(a);
         });
         vids.forEach((m) => {         // only the still is loaded; the video itself is fetched when the visitor presses play
-          const v = document.createElement('video'); v.controls = true; v.playsInline = true; v.preload = 'none'; v.poster = dir + m.n + '.jpg'; v.src = dir + m.n + '.mp4'; players.push(v);
+          const v = document.createElement('video'); v.controls = true; v.playsInline = true; v.preload = 'none'; v.poster = pre + m.n + '.jpg'; v.src = pre + m.n + '.mp4'; v.setAttribute('aria-label', brandName + ' ' + m.n.replace(/-/g, ' ') + ' video by Rock Papers Scissors'); players.push(v);
           v.addEventListener('play', () => players.forEach((o) => { if (o !== v) o.pause(); }));
           const t = document.createElement('div'); t.className = m.n === 'film' ? 'tile wide' : 'tile'; t.appendChild(v); q('.case-film-row').appendChild(t); tiles.push(t);
         });
@@ -187,7 +190,7 @@
       });
       const shot = (listed.length && !/\bsite\b/.test(caseEl.dataset.media) ? Promise.resolve(null) : picture('site')).then((im) => {
         if (!live.on || !im) return false;
-        im.alt = 'The website'; q('.case-shot').appendChild(im); q('.case-site').hidden = false; return true;
+        im.alt = brandName + ' website designed by Rock Papers Scissors'; q('.case-shot').appendChild(im); q('.case-site').hidden = false; return true;
       });
       Promise.all([text, media, shot]).then((got) => { if (live.on && !got.some(Boolean)) q('.case-empty').hidden = false; });
     }
