@@ -438,7 +438,8 @@
 
     // paper satellite
     const pin = eOC(pr(iT, 2.2, 3.6)) * (1 - uiHide * 0.6);
-    drawPaper(W * (W >= 900 ? lerp(0.47, 0.6, kS) : lerp(0.18, 0.55, kS)) + Math.sin(t * 0.3) * 22, H * 0.2 + Math.cos(t * 0.25) * 12 - nS * 0.35, W >= 900 ? 78 : 56, t * 0.12 - 0.3, Math.cos(t * 0.55) * 0.85 + (Math.cos(t * 0.55) >= 0 ? 0.15 : -0.15), 0.92 * pin * popA);
+    const GOD = !!document.querySelector('main[data-god]');   // service pages: the god takes the stage; no paper, hero stone or scissors
+    if (!GOD) drawPaper(W * (W >= 900 ? lerp(0.47, 0.6, kS) : lerp(0.18, 0.55, kS)) + Math.sin(t * 0.3) * 22, H * 0.2 + Math.cos(t * 0.25) * 12 - nS * 0.35, W >= 900 ? 78 : 56, t * 0.12 - 0.3, Math.cos(t * 0.55) * 0.85 + (Math.cos(t * 0.55) >= 0 ? 0.15 : -0.15), 0.92 * pin * popA);
 
     // hero asteroid
     const L = heroLayout(kS);
@@ -447,10 +448,10 @@
     const hx = L.x + (1 - fly) * W * 0.12 + away * W * 0.4, hy = L.y - nS * (PHONE ? 0.35 : 0.85) - away * H * 0.15, HR = L.R * lerp(0.06, 1, fly) * (1 + away * 1.2) * (1 + 0.05 * pulse) * lerp(0.78, 1, popA);
     const hrot = rotM(0.4 + t * 0.07 + nS * 0.0012, t * 0.11 + nS * 0.0016, 0.2 + t * 0.03);
     const hudIn = eOC(pr(eT, 3.2, 4.3));
-    const hudA = hudIn * cl(1 - nS / (H * 0.45)) * (1 - uiHide) * (1 - xP) * popA;
+    const hudA = hudIn * cl(1 - nS / (H * 0.45)) * (1 - uiHide) * (1 - xP) * popA * (GOD ? 0 : 1);
     // the orbit wraps the stone: its far half and the planet pass BEHIND the rock, the near half in front
     const orb = { x: hx, y: hy, rx: HR * 1.55, ry: HR * 0.42, ang: -16 * Math.PI / 180, th: t * 0.9, a: hudA };
-    if (fly > 0.001) {
+    if (fly > 0.001 && !GOD) {
       if (hudA > 0.01) drawOrbit(orb, false);
       drawRock(HERO, hx, hy, HR, hrot, popA * (PHONE ? cl(1.15 - nS / (H * 0.9)) : 1), 1);
       if (hudA > 0.01) drawOrbit(orb, true);
@@ -487,7 +488,7 @@
     let phase = -1;
     if (VIDEO) { if (t >= 4.9 && t < 7.4) phase = t - 4.9; }
     else if (!reduce) { const fC = quick ? t + flyOff : iT / 1.4; if (fC > 3.5) { phase = (fC - 3.5) % 15; if (phase > 2.5 || launch.state !== 'idle') phase = -1; } }
-    if (phase >= 0) {
+    if (phase >= 0 && !GOD) {
       const p = eIOC(cl(phase / 1.35));
       const sx = -0.1 * W, sy = H * 0.8 - scroll * 0.3, ex = 1.1 * W, ey = H * 0.12 - scroll * 0.3;
       const x = lerp(sx, ex, p), y = lerp(sy, ey, p); const ang = Math.atan2(ey - sy, ex - sx);
