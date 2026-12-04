@@ -76,9 +76,9 @@
   ]
  },
  "work.html": {
-  "answer": "Rock Papers Scissors has worked with 17 brands in 13 countries across 5 continents: fashion in Paris, food delivery in Lagos, finance in Mexico City, property in Dubai and more, on social media, performance marketing, video editing, branding and websites.",
+  "answer": "Rock Papers Scissors has worked with 18 brands in 14 countries across 5 continents: fashion in Paris, food delivery in Lagos, finance in Mexico City, property in Dubai, an office space in Bengaluru and more, on social media, performance marketing, influencer shoots, video editing, branding and websites.",
   "points": [
-   "17 brands, 13 countries, 5 continents.",
+   "18 brands, 14 countries, 5 continents.",
    "Industries: fashion and lifestyle, food and drink, finance and tech, real estate, mobility and travel, beauty.",
    "Work covers social media management and content, performance marketing, video editing, branding and websites.",
    "Every brand has its own case study page with the work itself.",
@@ -87,7 +87,7 @@
   "faqs": [
    [
     "Which brands has Rock Papers Scissors worked with?",
-    "Brands include Rouje, Asket, Heist Studios, PdPaola, Heetch, Centra, Cowboy, Ellington Properties, Kcal, Chowdeck, Intercape, Undone, Common Man Coffee Roasters, Lewis Road Creamery, Ere Perez, Fondeadora and Kinedu."
+    "Brands include Rouje, Asket, Heist Studios, PdPaola, Heetch, Centra, Cowboy, Ellington Properties, Kcal, Chowdeck, Intercape, Undone, Common Man Coffee Roasters, Lewis Road Creamery, Ere Perez, Fondeadora, Kinedu and Vibos."
    ],
    [
     "Can RPS do similar work for Indian brands?",
@@ -562,5 +562,137 @@
    "Call every lead within minutes and track it.",
    "Measure cost per site visit, not just cost per lead."
   ]
+ },
+ "ad-shoot-company-bangalore.html": {
+  "answer": "Rock Papers Scissors is an ad shoot and commercial shoot company in Bengaluru. We write the script, bring the crew, locations and models, shoot and edit product shoots, ad films, brand films and TV commercials, and deliver short versions for Instagram, YouTube and ads from the same shoot.",
+  "points": [
+   "Script, crew, locations, models and edit handled by one team.",
+   "Product shoots, ad films, brand films, TV commercials and reels.",
+   "Several hooks and lengths planned for ad testing.",
+   "Studio on Bannerghatta Road; we shoot across Bengaluru.",
+   "Send a brief and get a quote within one working day."
+  ]
+ },
+ "ad-shoot-company-vizag.html": {
+  "answer": "Rock Papers Scissors shoots ads, product shoots, ad films and commercials in Vizag (Visakhapatnam) from its Sagar Nagar studio, with Telugu and English scripts, local crews and locations, and edits for Instagram, YouTube and ads.",
+  "points": [
+   "Studio in Sagar Nagar, Visakhapatnam, open daily 8 am to 8 pm.",
+   "Restaurant, real estate, retail and jewellery shoots.",
+   "Telugu, English or mixed scripts with local talent.",
+   "Same team runs the ads that use the footage.",
+   "Quote within one working day of your brief."
+  ]
+ },
+ "branding-agency-bangalore.html": {
+  "answer": "Rock Papers Scissors is a branding agency in Bengaluru for D2C, consumer brands and startups. We set positioning, naming, logo and identity, tone of voice and packaging direction, and write it into a brand guide, then launch it with shoots, a website and social media.",
+  "points": [
+   "Positioning, naming, identity and tone of voice.",
+   "Packaging direction and a usable brand guide.",
+   "Built to stand out on feeds, marketplaces and quick commerce.",
+   "Same team can launch the brand: shoots, website, social.",
+   "Typical projects take four to eight weeks."
+  ]
+ },
+ "branding-agency-vizag.html": {
+  "answer": "Rock Papers Scissors is a branding agency in Vizag (Visakhapatnam). From our Sagar Nagar studio we design logos and brand identities, names and taglines in English and Telugu, signage and packaging direction, and brand guides for new launches and rebrands.",
+  "points": [
+   "Logo, identity, names and taglines in English and Telugu.",
+   "Signage, menu, store and packaging direction.",
+   "Social media templates and a simple brand guide.",
+   "For restaurants, clinics, real estate, jewellery and retail.",
+   "Studio in Sagar Nagar, open daily 8 am to 8 pm."
+  ]
+ },
+ "social-media-agency-bangalore.html": {
+  "answer": "Rock Papers Scissors is a social media marketing agency in Bengaluru. We plan, shoot and post content and reels for Instagram, Facebook, LinkedIn and YouTube, reply to your community, work with creators and run ads, with retainers typically from about ₹30,000 to ₹50,000 a month.",
+  "points": [
+   "Strategy, calendar, posts, carousels and reels every month.",
+   "A regular shoot day for fresh content.",
+   "Comments, DMs and creator collaborations handled.",
+   "Retainers typically from ₹30,000–₹50,000 a month plus ads.",
+   "Monthly report on reach, engagement and leads."
+  ]
+ },
+ "social-media-agency-vizag.html": {
+  "answer": "Rock Papers Scissors is a social media marketing agency in Vizag (Visakhapatnam). We manage Instagram and Facebook with weekly reels, Telugu and English captions, local creators, Google Business Profile and Meta ads, with packages typically from about ₹20,000 to ₹40,000 a month.",
+  "points": [
+   "Weekly reels and posts with local Vizag content.",
+   "Telugu, English or mixed captions.",
+   "Local creators, Google Business Profile and Meta ads.",
+   "Packages typically from ₹20,000–₹40,000 a month plus ads.",
+   "Monthly report on reach, enquiries and footfall."
+  ]
+ },
+ "digital-marketing-agency-vizag.html": {
+  "answer": "Rock Papers Scissors is a digital marketing agency in Vizag (Visakhapatnam). We run Meta and Google ads, SEO and Google Business Profile, AI search visibility, social media and websites, and set up lead tracking, all measured by calls, bookings and walk-ins.",
+  "points": [
+   "Meta and Google ads judged by enquiries, not clicks.",
+   "SEO, Google Business Profile and reviews.",
+   "Visibility in ChatGPT and Google AI answers.",
+   "Social media, landing pages and websites.",
+   "Lead tracking and follow-up for your sales team."
+  ]
+ },
+ "website-design-company-bangalore.html": {
+  "answer": "Rock Papers Scissors is a website design company in Bengaluru. We design and build fast, mobile-first websites and landing pages with SEO, schema, Analytics, Search Console and clear call, WhatsApp and enquiry buttons, and train your team to update them.",
+  "points": [
+   "Mobile-first design, tested on real phones.",
+   "SEO built in: headings, schema, sitemap, FAQs.",
+   "Analytics and Search Console set up from day one.",
+   "Call, WhatsApp and enquiry buttons that work.",
+   "Most business sites take three to six weeks."
+  ]
+ },
+ "social-media-management-cost-india.html": {
+  "answer": "Social media management in India typically costs from about ₹20,000 to ₹50,000 a month for small businesses with an agency. At RPS, Vizag packages start around ₹20,000–₹40,000 and Bengaluru retainers around ₹30,000–₹50,000 a month; video shoots, creators and ads add to it.",
+  "points": [
+   "Vizag packages: about ₹20,000–₹40,000 a month.",
+   "Bengaluru retainers: about ₹30,000–₹50,000 a month.",
+   "Video and a monthly shoot day move the price most.",
+   "Ad spend and creator fees are paid on top.",
+   "Judge value by enquiries, not by post count."
+  ]
+ },
+ "ad-shoot-cost-india.html": {
+  "answer": "The cost of an ad shoot in India depends on six things: shoot days, crew size, location, talent and usage rights, props and sets, and how many edits you need. A single-day product or reel shoot is the best value for most brands; TV commercials cost more because of pre-production and broadcast delivery.",
+  "points": [
+   "Shoot days and crew size move the price most.",
+   "Locations, talent and usage rights add to it.",
+   "One planned shoot day can give a month of reels.",
+   "TV commercials need more pre-production time.",
+   "Send product, use, versions and a budget for an accurate quote."
+  ]
+ },
+ "marketing-agency-vizag-te.html": {
+  "answer": "Rock Papers Scissors వైజాగ్‌లోని (సాగర్ నగర్) మార్కెటింగ్ మరియు బ్రాండింగ్ ఏజెన్సీ. బ్రాండింగ్, ఆడ్ షూట్స్, సోషల్ మీడియా, Google మరియు Meta యాడ్స్, వెబ్‌సైట్లు — అన్నీ తెలుగు మరియు ఇంగ్లీష్‌లో.",
+  "points": [
+   "స్టూడియో: సాగర్ నగర్, విశాఖపట్నం.",
+   "ప్రతిరోజూ ఉదయం 8 నుండి రాత్రి 8 వరకు.",
+   "తెలుగు, ఇంగ్లీష్ కంటెంట్, స్థానిక క్రియేటర్లు.",
+   "సోషల్ మీడియా ప్యాకేజీలు నెలకు సుమారు ₹20,000 నుండి.",
+   "ఒక పని దినంలో బదులు."
+  ],
+  "labels": {
+   "h": "సంక్షిప్త సమాధానం",
+   "start": "ప్రాజెక్ట్ మొదలు పెట్టండి",
+   "call": "కాల్ చేయండి",
+   "pts": "5 ముఖ్య విషయాలు"
+  }
+ },
+ "restaurant-marketing-vizag-te.html": {
+  "answer": "వైజాగ్‌లో రెస్టారెంట్‌ని మార్కెట్ చేయడానికి: Google Maps లిస్టింగ్‌ని పూర్తిగా సెట్ చేయండి, ప్రతి వారం రివ్యూలు సేకరించండి, వారానికి 3–4 రీల్స్ పోస్ట్ చేయండి, స్థానిక క్రియేటర్లతో పని చేయండి, Swiggy–Zomato మరియు WhatsApp వాడండి.",
+  "points": [
+   "Google Business Profile: కేటగిరీ, మెనూ, ఫోటోలు.",
+   "బిల్‌పై రివ్యూ QR కోడ్.",
+   "వారానికి 3–4 రీల్స్.",
+   "స్థానిక మైక్రో క్రియేటర్లు.",
+   "Swiggy, Zomato, WhatsApp."
+  ],
+  "labels": {
+   "h": "సంక్షిప్త సమాధానం",
+   "start": "ప్రాజెక్ట్ మొదలు పెట్టండి",
+   "call": "కాల్ చేయండి",
+   "pts": "5 ముఖ్య విషయాలు"
+  }
  }
 }

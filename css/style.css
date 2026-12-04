@@ -1050,3 +1050,18 @@ html.ck-open, html.ck-open body { overflow: hidden; }
 @media print { .qa-dock { display: none; } }
 
 .ins-art .qa-brief, .ins-art .qa-faqs { max-width: none; padding-block: 8px 36px; }
+
+/* WhatsApp in the dock, "near you" links, letter marks for brands without a logo */
+.qa-dock .qa-wa { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 16px 0 13px; border-radius: 999px; font: 500 14px/1 var(--display); text-decoration: none; color: #fff; background: #1f8f4e; border: 1px solid #25D366; box-shadow: 0 8px 24px rgba(0, 0, 0, .45); }
+.qa-wa svg { fill: #fff; }
+.qa-wa:hover { background: #178043; }
+.qa-near { margin: 22px 0 0; color: var(--soft); font-size: 15px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
+.qa-near b { color: var(--ion); font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+.qa-near a { color: var(--white); text-underline-offset: 3px; }
+.case-initial, .wk-initial { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: inherit; font-family: var(--display); font-weight: 800; color: var(--white); background: radial-gradient(circle at 30% 25%, rgba(225, 6, 0, .55), rgba(14, 16, 24, .95) 70%); }
+.case-initial { font-size: clamp(90px, 14vw, 180px); border-radius: 22px; }
+.wk-initial { font-size: 56px; }
+@media (max-width: 760px) {
+  .qa-dock .qa-wa { min-height: 50px; padding: 0 14px; }
+  .qa-dock .qa-wa span { display: none; }
+}

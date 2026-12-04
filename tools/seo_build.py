@@ -20,6 +20,23 @@ CONTENT = json.load(open('tools/seo-content.json', encoding='utf-8'))
 SKIP_BLOCKS = {'404.html', 'privacy.html', 'terms.html', 'how-to-brief-a-marketing-agency.html'}
 NOINDEX = {'404.html', 'how-to-brief-a-marketing-agency.html'}
 
+SOCIAL = []   # paste RPS profile URLs here (Instagram, LinkedIn, Facebook, YouTube...), then re-run
+DUR = {}
+for line in open('tools/video-durations.txt', encoding='utf-8'):
+    k, v = line.split(); DUR[k] = float(v)
+CITY_LINKS = {
+  'service-tv-commercials.html': [('ad-shoot-company-bangalore.html', 'Ad shoots in Bengaluru'), ('ad-shoot-company-vizag.html', 'Ad shoots in Vizag'), ('ad-shoot-cost-india.html', 'Ad shoot cost guide')],
+  'service-brand-consultancy.html': [('branding-agency-bangalore.html', 'Branding agency in Bengaluru'), ('branding-agency-vizag.html', 'Branding agency in Vizag')],
+  'service-social-media-marketing.html': [('social-media-agency-bangalore.html', 'Social media agency in Bengaluru'), ('social-media-agency-vizag.html', 'Social media agency in Vizag'), ('social-media-management-cost-india.html', 'Social media cost guide')],
+  'service-content-creation.html': [('social-media-agency-bangalore.html', 'Content and social media in Bengaluru'), ('social-media-agency-vizag.html', 'Content and social media in Vizag')],
+  'service-performance-marketing.html': [('digital-marketing-agency-vizag.html', 'Digital marketing agency in Vizag'), ('marketing-agency-bangalore.html', 'Marketing agency in Bengaluru')],
+  'service-website-design-development.html': [('website-design-company-bangalore.html', 'Website design company in Bengaluru')],
+  'service-influencer-marketing.html': [('work-vibos.html', 'Case study: Vibos influencer shoot, Bengaluru'), ('social-media-management-cost-india.html', 'What creators and social media cost')],
+  'marketing-agency-bangalore.html': [('ad-shoot-company-bangalore.html', 'Ad shoots'), ('branding-agency-bangalore.html', 'Branding'), ('social-media-agency-bangalore.html', 'Social media'), ('website-design-company-bangalore.html', 'Websites')],
+  'marketing-agency-vizag.html': [('ad-shoot-company-vizag.html', 'Ad shoots'), ('branding-agency-vizag.html', 'Branding'), ('social-media-agency-vizag.html', 'Social media'), ('digital-marketing-agency-vizag.html', 'Digital marketing')],
+  'services.html': [('marketing-agency-bangalore.html', 'Bengaluru studio'), ('marketing-agency-vizag.html', 'Vizag studio'), ('social-media-management-cost-india.html', 'Pricing guide')],
+}
+
 ORG = {
   "@context": "https://schema.org", "@type": ["ProfessionalService", "LocalBusiness"], "@id": SITE + "#org",
   "name": "Rock Papers Scissors", "alternateName": "RPS",
@@ -39,12 +56,16 @@ ORG = {
      "url": SITE + "marketing-agency-vizag.html", "telephone": PHONE, "image": SITE + "og-image.jpg", "priceRange": "₹₹",
      "address": {"@type": "PostalAddress", "streetAddress": "Sagar Nagar", "addressLocality": "Visakhapatnam",
                  "addressRegion": "Andhra Pradesh", "postalCode": "530048", "addressCountry": "IN"}}],
-  "hasMap": "https://share.google/56vHDwhgMeWQCSGik", "sameAs": ["https://share.google/56vHDwhgMeWQCSGik"]
+  "founder": {"@type": "Person", "name": "Bruce N.", "jobTitle": "Founder"},
+  "knowsLanguage": ["en", "te", "hi", "kn"],
+  "hasMap": "https://share.google/56vHDwhgMeWQCSGik", "sameAs": ["https://share.google/56vHDwhgMeWQCSGik"] + SOCIAL
 }
 
 DOCK = ('<div class="qa-dock">'
         '<button class="qa-share" type="button" aria-label="Share this page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
         '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share</span></button>'
+        f'<a class="qa-wa" href="https://wa.me/{PHONE.lstrip("+")}?text=Hi%20RPS%2C%20I%20saw%20your%20website%20and%20would%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" aria-label="Chat with Rock Papers Scissors on WhatsApp">'
+        '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2a9.7 9.7 0 0 0-8.3 14.8L2.4 21.6l4.7-1.2A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.7.8-2.7-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg><span>WhatsApp</span></a>'
         f'<a class="qa-call" href="tel:{PHONE}" aria-label="Call Rock Papers Scissors, {PHONE_TXT}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
         '<path d="M6.6 3.5h2.6l1.5 4-1.9 1.3a11 11 0 0 0 6.4 6.4l1.3-1.9 4 1.5v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg><span>Call now</span></a>'
         '</div>')
@@ -111,15 +132,19 @@ def build_page(f):
             lists = count_lists(main)
             as_list = len(lists) <= 2
             src = cap_lists(src, lists, 1 if as_list else 0)
+            lab = {'h': 'The short answer', 'start': 'Start a project', 'call': 'Call', 'pts': '5 key points'}
+            lab.update(c.get('labels', {}))
+            near = ''.join(f'<a href="{h}">{esc(t)}</a>' for h, t in CITY_LINKS.get(f, []))
+            near_html = f'<p class="qa-near"><b>Near you:</b> {near}</p>' if near else ''
             pts = ''.join(f'<li>{esc(p)}</li>' for p in c['points'])
             pts_html = f'<ul class="qa-points">{pts}</ul>' if as_list else f'<p class="qa-tldr"><b>TL;DR:</b> {esc(" ".join(c["points"]))}</p>'
             brief = mark('brief',
                 f'<section class="block qa-brief" aria-labelledby="qa-h">'
-                f'<h2 id="qa-h" class="qa-h">The short answer</h2>'
+                f'<h2 id="qa-h" class="qa-h">{esc(lab["h"])}</h2>'
                 f'<p class="qa-answer">{esc(c["answer"])}</p>'
-                f'<div class="qa-cta"><a class="btn btn-primary" href="contact.html"><span>Start a project</span><b class="arr" aria-hidden="true">\u2192</b></a>'
-                f'<a class="btn btn-ghost" href="tel:{PHONE}"><span>Call {PHONE_TXT}</span></a></div>'
-                f'<h3 class="qa-sub">5 key points</h3>{pts_html}</section>')
+                f'<div class="qa-cta"><a class="btn btn-primary" href="contact.html"><span>{esc(lab["start"])}</span><b class="arr" aria-hidden="true">\u2192</b></a>'
+                f'<a class="btn btn-ghost" href="tel:{PHONE}"><span>{esc(lab["call"])} {PHONE_TXT}</span></a></div>'
+                f'<h3 class="qa-sub">{esc(lab["pts"])}</h3>{pts_html}{near_html}</section>')
             mi = src.index('<main')
             if '<header class="ins-head">' in src[mi:]:      # article layout: straight after the article's header
                 cut = src.index('</header>', src.index('<header class="ins-head">', mi)) + len('</header>')
@@ -141,6 +166,25 @@ def build_page(f):
 
     if f in ('privacy.html', 'terms.html') and main is not None:
         src = cap_lists(src, count_lists(main), 0)
+
+    # VideoObject: service films (in the page) and brand reels (listed in data-media)
+    vids = []
+    for m in re.finditer(r'<video\b[^>]*poster="(assets/services/([\w-]+)\.jpg)"[^>]*src="(assets/services/[\w-]+\.mp4)"[^>]*aria-label="([^"]+)"', src):
+        vids.append((m.group(4), m.group(1), m.group(3), DUR.get(m.group(2))))
+    mb = re.search(r'data-brand="([\w-]+)" data-media="([^"]*)"', src)
+    if mb and main is not None:
+        hl = soup.select_one('#hl1'); bname = hl.get_text('', strip=True).rstrip('.') if hl else mb.group(1)
+        for n in mb.group(2).split():
+            if n.startswith(('reel', 'film')):
+                base = f'assets/work/{mb.group(1)}/{mb.group(1)}-{n}'
+                vids.append((f'{bname} {n.replace("-", " ")} by Rock Papers Scissors', base + '.jpg', base + '.mp4', DUR.get(f'work:{mb.group(1)}-{n}')))
+    for name, thumb, url, dur in vids:
+        v = {"@context": "https://schema.org", "@type": "VideoObject", "name": name,
+             "description": name + '. ' + (soup.find('meta', attrs={'name': 'description'}) or {}).get('content', ''),
+             "thumbnailUrl": SITE + thumb, "contentUrl": SITE + url, "uploadDate": "2026-12-01T00:00:00+05:30",
+             "embedUrl": SITE + f, "publisher": {"@id": SITE + "#org"}}
+        if dur: v["duration"] = f"PT{int(dur)}S"
+        head_add.append(mark('video-schema', '<script type="application/ld+json">' + json.dumps(v, ensure_ascii=False) + '</script>'))
 
     if not f.startswith('ornessa'):
         # LocalBusiness schema on every page; the home page's older block is replaced
