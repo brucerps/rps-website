@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+:root { --fire:#e10600; --white:#f2f1ec; --soft:#b9bcc6; --ion:#afc0de; --gold:#e10600; --dust:#7d8190; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #07080d; color: var(--white); font-family: Inter, system-ui, sans-serif; }
+#stage { position: absolute; inset: 0; background: radial-gradient(900px 600px at 88% 105%, rgba(225,6,0,.28), transparent 70%), radial-gradient(1200px 800px at 10% -20%, rgba(175,192,222,.07), transparent 60%), #07080d; }
+#stars { position: absolute; inset: 0; }
+.top { position: absolute; left: 80px; right: 80px; top: 56px; display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 30px; letter-spacing: -.02em; } .logo b { font-weight: 800; } .logo span { font-weight: 400; color: var(--soft); } .logo i { color: var(--fire); font-style: normal; margin: 0 6px; }
+.tag { font-family: 'JetBrains Mono', monospace; font-size: 18px; letter-spacing: .22em; color: var(--ion); }
+.tag b { color: var(--fire); font-weight: 500; letter-spacing: .24em; }
+.bar { position: absolute; left: 80px; right: 80px; bottom: 60px; height: 2px; background: rgba(242,241,236,.12); }
+.bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--fire); }
+.scene { position: absolute; inset: 0; opacity: 0; }
+svg.god { overflow: visible; fill: none; stroke: var(--white); stroke-linecap: round; stroke-linejoin: round; }
+svg.god .f { stroke: var(--ion); } svg.god .r { stroke: var(--fire); } svg.god .rf { fill: var(--fire); stroke: none; }
+svg.god .coin-rim { fill: rgba(217,181,106,.05); stroke: var(--gold); }
+svg.god .coin-dots { stroke: var(--gold); stroke-opacity: .55; stroke-dasharray: .1 3.4; }
+/* scene A */
+#A .coin { position: absolute; left: 190px; top: 250px; width: 560px; height: 560px; }
+#A .glow { position: absolute; left: 120px; top: 180px; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(217,181,106,.18), transparent 62%); }
+#A .copy { position: absolute; left: 880px; top: 300px; width: 940px; }
+#A .gk { font-family: 'Instrument Serif', serif; font-size: 64px; color: var(--gold); }
+#A .epi { font-family: 'JetBrains Mono', monospace; font-size: 20px; letter-spacing: .2em; text-transform: uppercase; color: var(--ion); margin-top: 14px; }
+#A h1 { font-size: 120px; font-weight: 800; letter-spacing: -.045em; line-height: .98; margin-top: 36px; }
+#A h1 i { color: var(--fire); font-style: normal; }
+#A .promise { font-size: 34px; color: var(--soft); margin-top: 28px; }
+/* scene B */
+#B .side { position: absolute; left: 80px; top: 170px; display: flex; align-items: center; gap: 22px; }
+#B .side svg { width: 96px; height: 96px; }
+#B .side .nm { font-family: 'JetBrains Mono', monospace; font-size: 20px; letter-spacing: .2em; text-transform: uppercase; color: var(--ion); }
+#B .side .nm b { display: block; font-family: 'Instrument Serif', serif; font-size: 34px; letter-spacing: .24em; color: var(--gold); font-weight: 400; text-transform: none; margin-bottom: 4px; }
+#B .step { position: absolute; left: 80px; top: 380px; width: 1000px; }
+#B .cap { width: 110px; height: 96px; }
+#B h2 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 120px; line-height: 1; letter-spacing: -.01em; margin-top: 28px; }
+#B .txt { font-size: 36px; line-height: 1.4; color: var(--soft); margin-top: 26px; max-width: 900px; }
+#B .temple { position: absolute; right: 120px; top: 230px; width: 600px; height: 600px; }
+#B .cols { position: absolute; left: 80px; bottom: 120px; display: flex; gap: 26px; }
+#B .cols svg { width: 54px; height: 48px; }
+/* scene C */
+#C .h { position: absolute; left: 0; right: 0; top: 150px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 22px; letter-spacing: .26em; color: var(--ion); text-transform: uppercase; }
+#C .grid { position: absolute; left: 0; right: 0; top: 220px; display: flex; flex-wrap: wrap; justify-content: center; gap: 26px 30px; padding: 0 300px; }
+#C .g { width: 150px; height: 150px; border-radius: 30px; display: grid; place-items: center; background: linear-gradient(180deg, rgba(22,25,36,.9), rgba(10,11,17,.95)); border: 1px solid rgba(242,241,236,.12); }
+#C .g svg { width: 118px; height: 118px; }
+#C .g.on { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 0 60px rgba(217,181,106,.35); }
+#C .brand { position: absolute; left: 0; right: 0; top: 640px; text-align: center; font-size: 84px; letter-spacing: -.03em; }
+#C .brand b { font-weight: 800; } #C .brand span { font-weight: 400; color: var(--soft); } #C .brand i { color: var(--fire); font-style: normal; margin: 0 10px; }
+#C .slogan { position: absolute; left: 0; right: 0; top: 760px; text-align: center; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 56px; }
+#C .slogan em { color: var(--fire); }
+#C .cta { position: absolute; left: 50%; top: 860px; transform: translateX(-50%); display: flex; gap: 18px; align-items: center; padding: 20px 36px; border-radius: 999px; background: var(--fire); font-size: 30px; font-weight: 700; white-space: nowrap; }
+#C .cta span { font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: 24px; opacity: .9; }
+
+#godbg { position: absolute; inset: 0; overflow: hidden; } #godbg img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; }
+#shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,8,13,.95) 0%, rgba(7,8,13,.7) 40%, rgba(7,8,13,.1) 70%, rgba(7,8,13,0)); }
+#A .copy { left: 80px; top: 330px; width: 1000px; }
+#A .epi { color: var(--fire); }
+#B .side .nm { color: var(--fire); }
+#C .g { width: 150px; height: 200px; border-radius: 22px; overflow: hidden; padding: 0; }
+#C .g img { width: 100%; height: 100%; object-fit: cover; }
+#C .g.on { border-color: var(--fire); box-shadow: 0 0 0 2px var(--fire), 0 0 60px rgba(225,6,0,.45); }
+#C .grid { top: 200px; gap: 22px 22px; padding: 0 220px; }
+#C .brand { top: 690px; } #C .slogan { top: 800px; } #C .cta { top: 890px; }
+</style></head>
+<body>
+<div id="stage"><canvas id="stars" width="1920" height="1080"></canvas><div id="godbg"><img id="godimg"></div><div id="shade"></div>
+  <div class="top"><div class="logo"><b>rock</b><i>·</i><span>papers</span><i>·</i><b>scissors</b></div><div class="tag" id="tag"></div></div>
+  <section class="scene" id="A"><div class="copy"><div class="epi" id="Aepi"></div><h1 id="Ah1"></h1><p class="promise" id="Apromise"></p></div></section>
+  <section class="scene" id="B"><div class="side" id="Bside"></div><div class="step" id="Bstep"></div><div class="cols" id="Bcols"></div></section>
+  <section class="scene" id="C"><div class="h">Eleven services · one team</div><div class="grid" id="Cgrid"></div>
+    <div class="brand"><b>rock</b><i>·</i><span>papers</span><i>·</i><b>scissors</b></div>
+    <div class="slogan">raw to <em>reality</em>.</div><div class="cta">Start a project <span>rockpapersscissors.in</span></div></section>
+  <div class="bar"><i id="bar"></i></div>
+</div>
+<script>
+const D = window.FILM;   // {svc, emb, coin, order, slug}
+const S = D.svc[D.slug];
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = (x) => { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+const prog = (t, a, b) => ease((t - a) / (b - a));
+const god = (key, sw) => `<svg class="god" viewBox="-8 -8 80 80" style="stroke-width:${sw}">${D.coin}${D.emb[key]}</svg>`;
+const CAP = `<svg viewBox="0 0 34 30" fill="none" stroke="#e10600" stroke-width="1.4" stroke-linecap="round"><path d="M2 6h30M4 6c-4 0-4 7 0 7s4-4 1-4M30 6c4 0 4 7 0 7s-4-4-1-4M9 10h16M11 13v16M17 13v16M23 13v16M8 29h18"/></svg>`;
+const TEMPLE = `<svg viewBox="0 0 420 380" fill="none" stroke-linejoin="round"><g stroke="#f2f1ec" stroke-opacity=".7" stroke-width="2"><path d="M28 96L210 26l182 70z"/><path d="M36 112h348v30H36z"/><path d="M48 150h34l-3 168H51zM110 150h34l-3 168h-28zM172 150h34l-3 168h-28zM234 150h34l-3 168h-28zM296 150h34l-3 168h-28zM338 150h34l-3 168h-28z"/><path d="M30 318h360v14H30zM18 332h384v14H18z"/></g><circle cx="210" cy="70" r="11" fill="#e10600"/></svg>`;
+
+// stars
+const cv = document.getElementById('stars').getContext('2d'); let seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const stars = Array.from({ length: 260 }, () => [rnd() * 1920, rnd() * 1080, rnd() * 1.4 + .3, rnd()]);
+function drawStars(t) { cv.clearRect(0, 0, 1920, 1080); for (const [x, y, r, p] of stars) { cv.globalAlpha = .25 + .45 * (0.5 + 0.5 * Math.sin(t * 1.3 + p * 20)); cv.fillStyle = '#f2f1ec'; cv.beginPath(); cv.arc((x - t * 6 * r + 1920) % 1920, y, r, 0, 7); cv.fill(); } }
+
+// build static parts
+document.getElementById('tag').innerHTML = `SERVICE · <b>${S.name.toUpperCase()}</b>`;
+document.getElementById('godimg').src = `../../assets/gods/god-${S.key}-wide.jpg`;
+document.getElementById('Aepi').textContent = 'Service · ' + S.name;
+document.getElementById('Ah1').innerHTML = S.title + '<i>.</i>';
+document.getElementById('Apromise').textContent = S.promise;
+document.getElementById('Bside').innerHTML = `<div class="nm">${S.title}</div>`;
+document.getElementById('Bcols').innerHTML = S.steps.map(() => CAP).join('');
+document.getElementById('Cgrid').innerHTML = D.order.map(k => `<div class="g${k === D.slug ? ' on' : ''}"><img src="../../assets/gods/god-${D.svc[k].key}.jpg"></div>`).join('');
+// make coin paths drawable
+
+
+const STEP0 = 5, STEPLEN = 3, STEPS = S.steps.length, CSTART = STEP0 + STEPS * STEPLEN, END = 30;
+function setScene(id, op, dy = 0) { const e = document.getElementById(id); e.style.opacity = op; e.style.transform = `translateY(${dy}px)`; }
+
+window.render = function (t) {
+  drawStars(t);
+  document.getElementById('bar').style.width = (100 * t / END) + '%';
+  // A: 0..5
+  const aIn = prog(t, 0, .6), aOut = prog(t, 4.4, 5);
+  setScene('A', aIn * (1 - aOut), -40 * aOut);
+  const z = 1.12 - .08 * prog(t, 0, 6) + .04 * prog(t, 6, END);
+  const gi = document.getElementById('godimg'); gi.style.transform = `scale(${z}) translateX(${-1.5 * prog(t, 0, END)}%)`;
+  document.getElementById('godbg').style.opacity = prog(t, 0, 1.2) * (1 - .55 * prog(t, CSTART - .5, CSTART + .4));
+  document.getElementById('shade').style.opacity = .55 + .45 * prog(t, STEP0 - .4, STEP0 + .2);
+  const g = prog(t, .6, 1.6), h = prog(t, 1.0, 2.0), pr = prog(t, 1.8, 2.8);
+  document.getElementById('Aepi').style.opacity = g;
+  const h1 = document.getElementById('Ah1'); h1.style.opacity = h; h1.style.transform = `translateY(${40 * (1 - h)}px)`;
+  const p2 = document.getElementById('Apromise'); p2.style.opacity = pr; p2.style.transform = `translateY(${24 * (1 - pr)}px)`;
+  // B: steps
+  const bIn = prog(t, STEP0 - .3, STEP0 + .3), bOut = prog(t, CSTART - .5, CSTART);
+  setScene('B', bIn * (1 - bOut));
+  const k = clamp(Math.floor((t - STEP0) / STEPLEN), 0, STEPS - 1), lt = t - STEP0 - k * STEPLEN;
+  const st = S.steps[k];
+  const box = document.getElementById('Bstep');
+  if (box.dataset.k !== String(k)) { box.dataset.k = k; box.innerHTML = `<div class="cap">${CAP}</div><h2>${st[0]}</h2><p class="txt">${st[1]}</p>`; }
+  const sin = prog(lt, 0, .55), sout = k < STEPS - 1 ? prog(lt, STEPLEN - .35, STEPLEN) : 0;
+  box.style.opacity = sin * (1 - sout); box.style.transform = `translateX(${60 * (1 - sin) - 60 * sout}px)`;
+  document.querySelectorAll('#Bcols svg').forEach((c, i) => { c.style.opacity = i < k ? .55 : i === k ? 1 : .18; c.style.transform = i === k ? 'translateY(-6px) scale(1.12)' : 'none'; });
+  // C: outro
+  const cIn = prog(t, CSTART, CSTART + .6); setScene('C', cIn);
+  document.querySelectorAll('#Cgrid .g').forEach((e, i) => { const q = prog(t, CSTART + .2 + i * .09, CSTART + .7 + i * .09); e.style.opacity = q; e.style.transform = `scale(${.7 + .3 * q})`; });
+  const b2 = prog(t, CSTART + 1.6, CSTART + 2.4), s2 = prog(t, CSTART + 2.2, CSTART + 3), c2 = prog(t, CSTART + 2.8, CSTART + 3.6);
+  const br = document.querySelector('#C .brand'); br.style.opacity = b2; br.style.transform = `translateY(${30 * (1 - b2)}px)`;
+  const sl = document.querySelector('#C .slogan'); sl.style.opacity = s2;
+  const ct = document.querySelector('#C .cta'); ct.style.opacity = c2; ct.style.transform = `translateX(-50%) scale(${.9 + .1 * c2})`;
+  // fade to black at the very end
+  document.getElementById('stage').style.opacity = 1 - prog(t, END - .5, END);
+};
+window.ready = document.fonts.ready.then(() => { render(0); return true; });
+</script>
+</body></html>
