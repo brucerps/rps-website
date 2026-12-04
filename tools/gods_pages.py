@@ -14,8 +14,8 @@ GODS = {  # service file -> (key, god, alt description)
  'service-sales-enablement.html': ('nike', 'Nike', 'winged goddess of victory'),
 }
 def img(key, god, desc, cls, wide=False, lazy=True):
-    src = f'assets/gods/god-{key}{"-wide" if wide else ""}.jpg'
-    wh = 'width="1920" height="1080"' if wide else 'width="900" height="1200"'
+    src = f'assets/gods/god-{key}-fig.webp' if wide else f'assets/gods/god-{key}.jpg'
+    wh = '' if wide else 'width="900" height="1200"'
     alt = '' if wide else f' alt="Statue of {god}, {desc}, floating in space"'
     return f'<img class="{cls}" src="{src}"{alt if alt else " alt=\"\""} {wh} decoding="async"{" loading=\"lazy\"" if lazy else ""}>'
 
