@@ -1165,3 +1165,13 @@ main[data-god] .chip .dim { color: var(--fire); letter-spacing: .2em; text-trans
 main[data-god] .svc-hero .copy { max-width: min(52vw, 820px); }
 main[data-god] .svc-hero h1 { font-size: clamp(48px, 6.2vw, 104px); hyphens: none; overflow-wrap: normal; word-break: keep-all; }
 @media (max-width: 900px) { main[data-god] .svc-hero .copy { max-width: none; } main[data-god] .svc-hero h1 { font-size: clamp(40px, 11vw, 72px); } }
+
+/* Dock, Dec 2026: icon-only round buttons in the site's red gradient (no WhatsApp green) */
+.qa-dock .qa-share, .qa-dock .qa-wa { width: 52px; height: 52px; min-height: 0; padding: 0; justify-content: center; border-radius: 50%; color: #fff; border: 1px solid rgba(255, 120, 100, .45); background: radial-gradient(120% 120% at 30% 20%, #ff3b2f 0%, #E10600 38%, #8a0b06 78%, #3a0503 100%); box-shadow: 0 8px 24px rgba(0, 0, 0, .5), 0 0 22px rgba(225, 6, 0, .35); transition: transform .2s ease, box-shadow .2s ease; }
+.qa-dock .qa-share span, .qa-dock .qa-wa span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.qa-dock .qa-share svg, .qa-dock .qa-wa svg { width: 22px; height: 22px; }
+.qa-share svg { stroke: #fff; }
+.qa-wa svg { fill: #fff; }
+.qa-dock .qa-share:hover, .qa-dock .qa-wa:hover { transform: translateY(-2px); background: radial-gradient(120% 120% at 30% 20%, #ff5a4f 0%, #ff1a0d 38%, #a00d07 78%, #3a0503 100%); box-shadow: 0 10px 28px rgba(0, 0, 0, .55), 0 0 30px rgba(225, 6, 0, .55); border-color: rgba(255, 150, 130, .7); }
+.qa-dock .qa-share:focus-visible, .qa-dock .qa-wa:focus-visible { outline: 2px solid var(--ion); outline-offset: 3px; }
+@media (max-width: 760px) { .qa-dock .qa-share, .qa-dock .qa-wa { width: 50px; height: 50px; padding: 0; } }
