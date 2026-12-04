@@ -5,7 +5,7 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  (function(){var c=null;try{c=JSON.parse(sessionStorage.getItem('rps_consent'))}catch(e){}
+  (function(){var c=null;try{c=JSON.parse(localStorage.getItem('rps_consent'));if(!c||!c.at||Date.now()-c.at>15724800000)c=null}catch(e){}
     var a=c&&c.analytics?'granted':'denied',m=c&&c.marketing?'granted':'denied';
     gtag('consent','default',{analytics_storage:a,ad_storage:m,ad_user_data:m,ad_personalization:m,functionality_storage:'granted',security_storage:'granted',wait_for_update:500});})();
   dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
@@ -41,7 +41,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
 <link rel="stylesheet" href="css/style.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -107,7 +107,7 @@
 </table>
 <p>Some of these providers may process data outside India. We do not sell, rent or trade your personal data, and we only share it with others if the law requires us to.</p>
 <h2 id="cookies">Cookies</h2>
-<p>Cookies are small files a website stores in your browser. Each time you visit, a pop-up asks first and nothing optional is stored until you choose. Your choice lasts until you close the site. You can change your choice any time with <a href="#" data-cookie-settings>Cookie settings</a>, also at the bottom of every page.</p>
+<p>Cookies are small files a website stores in your browser. On your first visit a pop-up asks, and nothing optional is stored until you choose. Your choice is remembered on your device for 6 months, then we ask again. You can change your choice any time with <a href="#" data-cookie-settings>Cookie settings</a>, also at the bottom of every page.</p>
 <table><tr><th>Type</th><th>Examples</th><th>Can you turn it off?</th></tr>
 <tr><td>Necessary</td><td>Remembers your cookie choice and keeps the site working offline</td><td>No, the site needs them</td></tr>
 <tr><td>Analytics</td><td>Google Analytics (_ga, _ga_*), up to 2 years</td><td>Yes</td></tr>

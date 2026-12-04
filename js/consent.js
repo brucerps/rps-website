@@ -1,10 +1,14 @@
 /* Rock Papers Scissors: cookie consent
    Google Tag Manager starts with every cookie switched off (Consent Mode v2, set in each page's <head>).
-   A pop-up asks on every visit: the choice lasts until the visitor closes the site (sessionStorage), and can be changed
-   any time from "Cookie settings" in the footer. When analytics is allowed, page speed (Core Web Vitals) goes to Google Analytics. */
+   A pop-up asks once: the choice is remembered on this device for 6 months (localStorage), then asked again, and can be
+   changed any time from "Cookie settings" in the footer. When analytics is allowed, page speed (Core Web Vitals) goes to Google Analytics. */
 (function () {
   var KEY = 'rps_consent';
-  function read() { try { return JSON.parse(sessionStorage.getItem(KEY)); } catch (e) { return null; } }
+  var KEEP = 182 * 24 * 3600 * 1000;   // about 6 months
+  function read() {
+    try { var c = JSON.parse(localStorage.getItem(KEY)); if (c && c.at && Date.now() - c.at < KEEP) return c; } catch (e) {}
+    return null;
+  }
   function gt() { window.dataLayer = window.dataLayer || []; window.dataLayer.push(arguments); }
   function apply(c) {
     var a = c.analytics ? 'granted' : 'denied', m = c.marketing ? 'granted' : 'denied';
@@ -13,7 +17,7 @@
   }
   function save(analytics, marketing) {
     var c = { analytics: !!analytics, marketing: !!marketing, at: Date.now(), v: 1 };
-    try { sessionStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
     apply(c); close();
     window.dataLayer.push({ event: 'consent_saved', analytics: c.analytics, marketing: c.marketing });
   }
@@ -52,7 +56,7 @@
     box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'ckH');
     box.innerHTML =
       '<p class="cookie-k">Before you explore</p><h2 id="ckH">We use cookies</h2>' +
-      '<p>They show us which pages help people and keep the site fast. Nothing optional is stored until you choose, and we ask again on your next visit. <a href="privacy.html#cookies">Read more</a></p>' +
+      '<p>They show us which pages help people and keep the site fast. Nothing optional is stored until you choose, and we remember your choice on this device for 6 months. <a href="privacy.html#cookies">Read our cookie policy</a></p>' +
       (full ?
         '<div class="cookie-opts">' +
         '<label><input type="checkbox" checked disabled> <span><b>Necessary</b> Always on. Keeps the site working and remembers this choice.</span></label>' +
