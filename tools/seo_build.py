@@ -129,28 +129,8 @@ def build_page(f):
     if f not in SKIP_BLOCKS and main is not None:
         c = work_content(f, soup) if f.startswith('work-') else CONTENT.get(f)
         if c:
-            lists = count_lists(main)
-            as_list = len(lists) <= 2
-            src = cap_lists(src, lists, 1 if as_list else 0)
-            lab = {'h': 'The short answer', 'start': 'Start a project', 'call': 'Call', 'pts': '5 key points'}
-            lab.update(c.get('labels', {}))
+            src = cap_lists(src, count_lists(main), 0)
             near = ''.join(f'<a href="{h}">{esc(t)}</a>' for h, t in CITY_LINKS.get(f, []))
-            near_html = f'<p class="qa-near"><b>Near you:</b> {near}</p>' if near else ''
-            pts = ''.join(f'<li>{esc(p)}</li>' for p in c['points'])
-            pts_html = f'<ul class="qa-points">{pts}</ul>' if as_list else f'<p class="qa-tldr"><b>TL;DR:</b> {esc(" ".join(c["points"]))}</p>'
-            brief = mark('brief',
-                f'<section class="block qa-brief" aria-labelledby="qa-h">'
-                f'<h2 id="qa-h" class="qa-h">{esc(lab["h"])}</h2>'
-                f'<p class="qa-answer">{esc(c["answer"])}</p>'
-                f'<div class="qa-cta"><a class="btn btn-primary" href="contact.html"><span>{esc(lab["start"])}</span><b class="arr" aria-hidden="true">\u2192</b></a>'
-                f'<a class="btn btn-ghost" href="tel:{PHONE}"><span>{esc(lab["call"])} {PHONE_TXT}</span></a></div>'
-                f'<h3 class="qa-sub">{esc(lab["pts"])}</h3>{pts_html}{near_html}</section>')
-            mi = src.index('<main')
-            if '<header class="ins-head">' in src[mi:]:      # article layout: straight after the article's header
-                cut = src.index('</header>', src.index('<header class="ins-head">', mi)) + len('</header>')
-            else:                                             # page layout: straight after the hero section
-                cut = section_end(src, src.index('<section', mi))
-            src = src[:cut] + '\n  ' + brief + src[cut:]
             if c.get('faqs') and 'FAQPage' not in ld_text:
                 items = ''.join(f'<details class="qa-faq"><summary><h3>{esc(q)}</h3></summary><p>{esc(a)}</p></details>' for q, a in c['faqs'])
                 faq = mark('faq', f'<section class="block qa-faqs" aria-labelledby="qa-faq-h"><h2 id="qa-faq-h" class="qa-h">Frequently asked questions</h2>{items}</section>')
@@ -163,6 +143,15 @@ def build_page(f):
                 schema = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
                     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in c['faqs']]}
                 head_add.append(mark('faq-schema', '<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False) + '</script>'))
+
+            if near:
+                sec = mark('near', f'<section class="qa-nearby"><p class="qa-near"><b>Near you:</b> {near}</p></section>')
+                mi = src.index('<main')
+                if '<article class="ins-art">' in src[mi:]: at = src.index('</article>', mi)
+                else:
+                    ci = src.find('<section class="cta"', mi)
+                    at = ci if ci > 0 else src.index('</main>')
+                src = src[:at] + sec + '\n  ' + src[at:]
 
     if f in ('privacy.html', 'terms.html') and main is not None:
         src = cap_lists(src, count_lists(main), 0)
