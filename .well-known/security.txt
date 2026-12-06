@@ -1,0 +1,7 @@
+# Rock Papers Scissors: how to report a security problem with this website
+Contact: https://rockpapersscissors.in/contact.html
+Contact: tel:+916362012456
+Expires: 2027-12-06T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://rockpapersscissors.in/.well-known/security.txt
+Policy: https://rockpapersscissors.in/privacy.html
