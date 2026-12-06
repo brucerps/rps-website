@@ -1,3 +1,14 @@
+/* Anti-embedding: if another site shows this page inside a frame, hide it and offer a link to the real site. */
+(() => {
+  let framed = false; try { framed = window.top !== window.self; } catch (e) { framed = true; }
+  if (!framed) return;
+  try { window.top.location.replace(window.location.href); } catch (e) { /* blocked by the browser: fall back below */ }
+  const d = document.documentElement; d.style.visibility = 'hidden';
+  const show = () => { const a = document.createElement('a'); a.href = window.location.href; a.target = '_top'; a.rel = 'noopener';
+    a.textContent = 'Open rockpapersscissors.in'; a.style.cssText = 'visibility:visible;position:fixed;inset:0;display:grid;place-items:center;background:#05060A;color:#F2F1EC;font:600 18px system-ui,sans-serif;z-index:2147483647';
+    document.body.appendChild(a); };
+  if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);
+})();
 /* Rock Papers Scissors — space scene, intro, launch sequence.
    Tweak: star count (STARS), asteroid count (FIELD), scissors fly-by interval (15s),
    intro speed (the 1.4 multiplier on iT). Respects prefers-reduced-motion. */
